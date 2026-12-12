@@ -9,6 +9,7 @@ import time
 from bisect import bisect_left
 from collections import defaultdict
 from datetime import UTC, datetime, timedelta
+from http.client import IncompleteRead
 from itertools import groupby
 from operator import itemgetter
 from pathlib import Path
@@ -266,6 +267,9 @@ def http_fetch(path):
         except (TimeoutError, URLError) as exc:
             if attempt == 3 or not isinstance(getattr(exc, "reason", exc), TimeoutError):
                 raise DetectorError(f"{path}: {exc}") from exc
+        except (IncompleteRead, ConnectionError) as exc:  # connection dropped mid-response (first live run, 12/12)
+            if attempt == 3:
+                raise DetectorError(f"{path}: {exc!r}") from exc
         time.sleep(2**attempt)
 
 

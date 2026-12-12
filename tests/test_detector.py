@@ -5,6 +5,7 @@ import unittest
 from contextlib import redirect_stderr
 from copy import deepcopy
 from datetime import datetime
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import call, patch
 from urllib.error import HTTPError
@@ -133,6 +134,13 @@ class HttpTests(unittest.TestCase):
             detector.http_fetch(PATH)
         self.assertEqual(opener.call_count, 4)
         self.assertEqual(sleep.call_args_list, [call(1), call(2), call(4)])
+
+    @patch("detector.time.sleep")
+    @patch("detector.urlopen")
+    def test_dropped_connection_is_retried(self, opener, sleep):
+        opener.side_effect = [IncompleteRead(b"partial", 100), ConnectionResetError(), io.BytesIO(b'{"jobs": []}')]
+        self.assertEqual(detector.http_fetch(PATH), {"jobs": []})
+        self.assertEqual(sleep.call_args_list, [call(1), call(2)])
 
     @patch("detector.time.sleep")
     @patch("detector.urlopen")

@@ -1,0 +1,73 @@
+# A failed scheduled run emails the repo owner. That is the loud-failure channel.
+name: Detect slow test machines
+on:
+  schedule:
+    - cron: "17 */2 * * *"  # every 2 h (Achi 12/11); attempt-finish lag, not polling, sets most of the delay
+  workflow_dispatch:
+
+concurrency: {group: detect, cancel-in-progress: false}
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Load detector state
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/detector-data > /dev/null; then
+            git fetch origin detector-data
+            git worktree add --detach state FETCH_HEAD
+          else
+            result=$?
+            if [ "$result" -ne 2 ]; then exit "$result"; fi
+            git worktree add --orphan -b detector-data state
+          fi
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check test machines
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 detector.py run --state-dir state --out out
+
+      - name: Publish run summary
+        run: |
+          cat out/status.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f out/alert.md ]; then
+            echo >> "$GITHUB_STEP_SUMMARY"
+            cat out/alert.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Before saving state: if this fails, the next run alerts again instead of losing it.
+      # One issue per machine: a new flag while its issue is open becomes a comment (Achi 12/11).
+      - name: Open or update one issue per flagged machine
+        if: ${{ hashFiles('out/issue-*.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          for file in out/issue-*.md; do
+            title=$(head -n 1 "$file")
+            number=$(gh issue list --state open --limit 500 --json number,title \
+              | jq -r --arg title "$title" 'map(select(.title == $title))[0].number // empty')
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body-file "$file"
+            else
+              gh issue create --title "$title" --body-file "$file"
+            fi
+          done
+
+      - name: Save detector state
+        run: |
+          cp out/status.md state/
+          git -C state config user.name 'github-actions[bot]'
+          git -C state config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C state add -- history.jsonl checkpoint.json status.json status.md
+          if ! git -C state diff --cached --quiet; then
+            git -C state commit -m "Update detector state"
+          fi
+          git -C state push origin HEAD:refs/heads/detector-data

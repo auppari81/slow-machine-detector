@@ -2,7 +2,7 @@
 name: Detect slow test machines
 on:
   schedule:
-    - cron: "17 */2 * * *"  # every 2 h (Achi 12/11); attempt-finish lag, not polling, sets most of the delay
+    - cron: "47 */2 * * *"  # every 2 h (Achi 12/11); attempt-finish lag, not polling, sets most of the delay
   workflow_dispatch:
 
 concurrency: {group: detect, cancel-in-progress: false}

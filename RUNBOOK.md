@@ -42,7 +42,7 @@ python3 scripts/pull_history.py --repair-to out/repairs --run-id 44770876688
 
 ## Scheduled run
 
-Actions runs `detect.yml` every 2 hours at 47 minutes past (00:47, 02:47, ... 22:47 UTC). To run it manually, open **Actions**, select the detector workflow, then **Run workflow**. Read the run summary for current status. The `detector-data` branch holds history, checkpoint, previous flags and the published status. The workflow token needs write access to contents and issues in this repository.
+GitHub never fired the `cron` schedule in `detect.yml` on this repo, so each run starts the next one: the `rearm` job waits 2 hours, then runs `gh workflow run detect.yml`. Nothing runs outside GitHub. If the start fails 3 times, the run fails and GitHub emails the owner. If GitHub loses the runner during the wait, the chain stops with no email; start one run by hand to restart it. The cron line stays as a backup. To run it manually, open **Actions**, select the detector workflow, then **Run workflow**. Read the run summary for current status. The `detector-data` branch holds history, checkpoint, previous flags and the published status. The workflow token needs write access to contents and issues in this repository.
 
 The live scan lists completed workflows created since the calendar day before its last successful poll. A long-running workflow or a late rerun can complete outside that lookback and be missed. The replay reads archived run files directly.
 

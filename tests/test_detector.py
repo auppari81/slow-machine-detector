@@ -143,6 +143,13 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(sleep.call_args_list, [call(1), call(2)])
 
     @patch("detector.time.sleep")
+    @patch("detector.urlopen", side_effect=IncompleteRead(b"", 469583))
+    def test_persistent_drop_asks_for_smaller_pages(self, opener, sleep):
+        with self.assertRaises(detector.BadGateway):
+            detector.http_fetch(PATH)
+        self.assertEqual(opener.call_count, 4)
+
+    @patch("detector.time.sleep")
     @patch("detector.urlopen")
     def test_rate_limit_stops_immediately(self, opener, sleep):
         reset = "1796990400"

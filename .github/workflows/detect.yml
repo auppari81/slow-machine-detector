@@ -2,15 +2,35 @@
 name: Detect slow test machines
 on:
   schedule:
-    - cron: "47 */2 * * *"  # every 2 h (Achi 12/11); attempt-finish lag, not polling, sets most of the delay
+    - cron: "47 */2 * * *"  # backup only: GitHub never fired it here (12/12-12/13); the rearm job is the clock
   workflow_dispatch:
 
+# One running, one waiting: an extra dispatch replaces the waiting run, so the chain stays single.
 concurrency: {group: detect, cancel-in-progress: false}
 permissions:
   contents: write
   issues: write
 
 jobs:
+  # Every 2 h (Achi 12/11), each run starts the next. GITHUB_TOKEN may start workflow_dispatch runs.
+  # Runs beside detect, so a failed detect still keeps the chain going.
+  rearm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    permissions:
+      actions: write
+    steps:
+      - name: Wait 2 hours, then start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 7200
+          for attempt in 1 2 3; do
+            gh workflow run detect.yml --ref main -R "$GITHUB_REPOSITORY" && exit 0
+            sleep 60
+          done
+          exit 1
+
   detect:
     runs-on: ubuntu-latest
     steps:

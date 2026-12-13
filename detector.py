@@ -268,8 +268,8 @@ def http_fetch(path):
             if attempt == 3 or not isinstance(getattr(exc, "reason", exc), TimeoutError):
                 raise DetectorError(f"{path}: {exc}") from exc
         except (IncompleteRead, ConnectionError) as exc:  # connection dropped mid-response (first live run, 12/12)
-            if attempt == 3:
-                raise DetectorError(f"{path}: {exc!r}") from exc
+            if attempt == 3:  # same big page kept dropping (12/13): BadGateway makes pages() retry at 25 per page
+                raise BadGateway(f"{path}: {exc!r}") from exc
         time.sleep(2**attempt)
 
 

@@ -29,6 +29,44 @@ class HostHealthTests(unittest.TestCase):
             detector.run(self.state, self.out, None)
         return (self.out / "status.md").read_text()
 
+    def test_issue_20_copies_in_saved_history_cannot_trigger_an_alert(self):
+        # One two-second check appeared under four IDs, followed by two copies of a zero.
+        def check(job_id, attempt, hour, seconds):
+            return dict(observation(job_id, hour, seconds, "CS-RORDMZ-DT244"),
+                        started_at=detector.stamp(START + timedelta(hours=hour, minutes=-5)),
+                        attempt=attempt)
+
+        previous = [check(1, 2, -3, 0), *(check(i, i, -2, 2) for i in range(3, 7))]
+        self.state.mkdir()
+        history = self.state / "history.jsonl"
+        history.write_text("".join(json.dumps(row) + "\n" for row in previous))
+        report = self.poll(0, check(7, 5, -1, 0), check(8, 6, -1, 0))
+        self.assertIn("| CS-RORDMZ-DT244 | Clear | — | 3 | 0 |", report)
+        self.assertIn("4 rerun copies", report)
+        self.assertFalse(list(self.out.glob("issue-*.md")))
+        saved = history.read_text()
+        self.assertEqual([json.loads(row)["job_id"] for row in saved.splitlines()], [1, 3, 7])
+        report = self.poll(1, *reversed(previous))
+        self.assertEqual(history.read_text(), saved)
+        self.assertFalse((self.out / "alert.md").exists())
+
+    def test_copies_cannot_supply_second_check_but_real_retry_can(self):
+        first = dict(observation(10, -1, 9), started_at="2026-12-11T10:55:00Z")
+        copy = dict(first, job_id=11, attempt=2)
+        report = self.poll(0, copy, first)
+        self.assertIn("| runner | Insufficient data | — | 1 |", report)
+        retry = dict(observation(12, 1, 9), started_at="2026-12-11T12:55:00Z",
+                     attempt=2, conclusion="failure")
+        report = self.poll(1, retry)
+        self.assertIn("| runner | Flagged | open | 2 | 9 | 1 |", report)
+        for text in (report, (self.out / "issue-1.md").read_text()):
+            self.assertIn("/job/10)", text)
+            self.assertIn("/job/12)", text)
+            self.assertNotIn("/job/11)", text)
+            self.assertIn("failure", text)
+        self.assertIn("/job/12)", self.poll(2))
+        self.assertFalse(list(self.out.glob("issue-*.md")))
+
     def test_silent_and_under_sampled_hosts_are_indeterminate(self):
         report = self.poll(0, observation(1, -50, 8), observation(2, -49, 8),
                            observation(3, -1, 0, "new-runner"))

@@ -33,6 +33,19 @@ def record(job_id, host, finished, duration, outcome="success"):
 
 
 class RecordTests(unittest.TestCase):
+    def test_only_copies_across_attempts_collapse(self):
+        base = dict(record(10, "host", "2026-12-09T10:05:00Z", 2), started_at="2026-12-09T10:00:00Z")
+        rows = [base, base, dict(base, job_id=11), dict(base, job_id=12, attempt=3),
+                dict(base, job_id=13, attempt=3), dict(base, job_id=14, attempt=3, run_id=81),
+                dict(base, job_id=15, attempt=3, machine="other"),
+                dict(base, job_id=16, attempt=3, step_s=3),
+                dict(base, job_id=17, attempt=3, conclusion="failure"),
+                dict(base, job_id=18, started_at=None), dict(base, job_id=19, attempt=3, started_at=None),
+                dict(base, job_id=20, attempt=None), dict(base, job_id=21, run_id=None)]
+        expected = [10, 11, 14, 15, 16, 17, 18, 19, 20, 21]
+        for batch in (rows, reversed(rows)):
+            self.assertEqual([r["job_id"] for r in detector.ordered(batch)], expected)
+
     def test_observed_job_start_survives_ingestion(self):
         job = fixture()["jobs"][0]
         job["started_at"] = "2026-12-10T20:03:00Z"
@@ -291,6 +304,17 @@ class RunTests(unittest.TestCase):
 
 
 class ReplayTests(unittest.TestCase):
+    def test_copied_job_cannot_flag_healthy_machine_in_replay(self):
+        base = dict(record(50, "CS-RORDMZ-DT244", "2026-12-09T10:05:00Z", 2),
+                    started_at="2026-12-09T10:00:00Z")
+        with tempfile.TemporaryDirectory() as tmp:
+            result = detector.replay([base, base, dict(base, attempt=3, job_id=51)], Path(tmp))
+            window = result["windows"][detector.WINDOWS[0]]
+            self.assertEqual(window["coverage"]["jobs"], 1)
+            self.assertEqual(window["false_alarms"], [])
+            self.assertEqual(result["deduplication"], {"repeated_ids": 1, "rerun_copies": 1})
+            self.assertIn("1 rerun", (Path(tmp) / "replay.md").read_text())
+
     def test_archive_audit_counts_duplicate_rows_before_label_filtering(self):
         suspect = fixture()
         other_job = dict(suspect["jobs"][0], id=801, labels=["linux"])

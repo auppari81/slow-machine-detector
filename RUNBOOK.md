@@ -2,7 +2,7 @@
 
 ## Triage a runner
 
-Open the alert's linked jobs in time order. Compare their `Driver / GPU sanity check` timings with a passing job on a different runner carrying the same label. Check which step actually failed. A slow sanity check can coexist with an unrelated test failure.
+Check the generation time and latest job completion on the [dashboard](../../blob/detector-data/status.md). Expand a runner under **Current flag evidence** to inspect the most recent sample. The issue records the original alert. Compare the linked jobs' `Driver / GPU sanity check` timings with a passing job on a different runner carrying the same label. Check which step actually failed. A slow sanity check can coexist with an unrelated test failure.
 
 | Status | Operator interpretation |
 | --- | --- |
@@ -28,6 +28,14 @@ Reuse the same state directory across live runs. Read `out/status.md` for curren
 
 For an early-warning check, read `outcomes_at_start` in the replay JSON. Only jobs finished strictly before the next job started can contribute to its flag. A missing start time or a start after completion goes in `unknown`. The existing `outcomes` field measures the flag state just before job completion. Check the coverage counts before interpreting catches or false alarms.
 
+### Rerun copies
+
+In [issue 20](../../issues/20), four job IDs pointed to one two-second check. The detector now removes repeated IDs first. Across attempts of the same workflow run, it then matches the machine, job start and finish times, check duration and job result. It keeps the earliest observed attempt. A real retry with different timestamps counts separately. Jobs from the same attempt stay separate, even if their timestamps match. Without a usable start time, run ID or attempt, the matching step keeps the record.
+
+The first successful poll cleans saved history together with incoming data. No state reset is needed. The dashboard counts removed rows for that poll, including older history, while the 48-hour count covers recent distinct checks only. In `replay.json`, `deduplication` covers timed jobs across all included dates. The archive audit below covers all raw jobs, including other platforms.
+
+If a flag looks wrong, compare the linked jobs' times and run IDs. Check the previous dashboard revision for the original sample and use the footer to identify the code version. Confirm recovery before closing the issue.
+
 ### Incomplete GitHub pages
 
 The original capture has 3,357 run files. In 49, a job ID appears more than once. Repeated rows can hide missing jobs even when the row count matches GitHub's advertised total. The default replay retains the archived sample and counts each timed job once. The second command drops each affected run. The JSON report lists their run IDs under `archive.runs_with_repeated_job_ids`.
@@ -42,7 +50,9 @@ python3 scripts/pull_history.py --repair-to out/repairs --run-id 44770876688
 
 ## Scheduled run
 
-GitHub never fired the `cron` schedule in `detect.yml` on this repo, so each run starts the next one: the `rearm` job waits 2 hours, then runs `gh workflow run detect.yml`. Nothing runs outside GitHub. If the start fails 3 times, the run fails and GitHub emails the owner. If GitHub loses the runner during the wait, the chain stops with no email; start one run by hand to restart it. The cron line stays as a backup. To run it manually, open **Actions**, select the detector workflow, then **Run workflow**. Read the run summary for current status. The `detector-data` branch holds history, checkpoint, previous flags and the published status. The workflow token needs write access to contents and issues in this repository.
+The `rearm` job waits two hours, then starts the next run with `gh workflow run detect.yml`. GitHub cron is a backup. A queued backup may be cancelled when the next run replaces it. Check the **detect** job separately from **rearm**, which continues waiting after a successful poll. If no run is active and the dashboard is overdue, open **Actions**, select the detector workflow, then **Run workflow** once.
+
+Every poll runs the offline test suite before collecting data or posting alerts. If a test fails, inspect the failing test in Actions. The prior checkpoint stays intact and the independent timer continues. A successful poll publishes history, checkpoint, previous flags and status to `detector-data`. The workflow token needs write access to contents and issues for detection and actions for rearming.
 
 The live scan lists completed workflows created since the calendar day before its last successful poll. A long-running workflow or a late rerun can complete outside that lookback and be missed. The replay reads archived run files directly.
 

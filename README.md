@@ -18,16 +18,20 @@ The rule was frozen using December 10 data. It flags a runner with at least two 
 
 | Historical sample | Timed jobs | Failed jobs starting on flagged runners | Failed jobs starting on unflagged runners |
 | --- | ---: | ---: | ---: |
-| All archived runs | 28,932 | 1,532 / 9,877 (15.51%) | 214 / 19,055 (1.12%) |
-| Excluding 49 runs with repeated job IDs | 17,728 | 1,067 / 6,359 (16.78%) | 161 / 11,369 (1.42%) |
+| All archived runs | 11,063 | 1,416 / 4,247 (33.34%) | 217 / 6,816 (3.18%) |
+| Excluding 49 runs with repeated job IDs | 7,730 | 963 / 3,005 (32.05%) | 164 / 4,725 (3.47%) |
 
-**All 12 issue-listed slow runners and all four listed healthy runners crossed the threshold at least once** in both samples. That makes a flag a reason to inspect the job evidence. These rates measure association with job failure. They do not establish its cause. Historical replay sees each job at completion. The two-hour monitor sees jobs after their workflow completes, so brief flags can clear between polls.
+**Both replays flagged all 12 runners listed as slow and none of the four listed as healthy.** One additional runner, `wsh1`, was flagged in both samples. Its condition is unknown. The four healthy runners are a small comparison group. A flag warrants investigation and does not establish why a job failed.
+
+An earlier replay counted 28,932 job IDs. Later workflow attempts sometimes listed an earlier execution under a new ID. After [a false alert](../../issues/20), the collector and replay now count each matching execution once. The timing rule is unchanged. See the [matching criteria](RUNBOOK.md#rerun-copies).
+
+Historical replay sees each job at completion. The two-hour monitor sees jobs after their workflow completes, so brief flags can clear between polls.
 
 ## How it operates
 
 The scheduled workflow reads public job metadata for the `windows-gfx1151-gpu-rocm` label in `multi_arch_ci.yml`. It requires two checks in the last 48 hours to declare a current condition. A gap longer than 48 hours starts a new sample. If a flagged runner stops reporting, its incident stays open until fresh checks establish recovery.
 
-GitHub Actions opens one issue per flagged machine in the detector's own repository. If that machine is flagged again while its issue is open, the new evidence is added as a comment. A successful run publishes [machine status on the detector-data branch](../../blob/detector-data/status.md). The link becomes available after the first publication.
+GitHub Actions opens one issue per flagged machine in the detector's own repository. If that machine is flagged again while its issue is open, the new evidence is added as a comment. The [live dashboard](../../blob/detector-data/status.md) shows distinct checks, discarded copies, and expandable job evidence for every current flag. The footer links to the run and code that produced the report.
 
 ```sh
 python3 -m unittest discover -s tests -v

@@ -7,7 +7,7 @@ import re
 import sys
 import time
 from bisect import bisect_left
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import UTC, datetime, timedelta
 from http.client import IncompleteRead
 from itertools import groupby
@@ -92,9 +92,31 @@ def flag_rule(durations):
     return median(recent) >= RULE["threshold_s"]
 
 
-def ordered(records):
-    return sorted({r["job_id"]: r for r in records}.values(),
-                  key=lambda r: (r["completed_at"], r["job_id"]))
+def ordered(records, audit=None):
+    """Count a timed execution once even when later attempts give it new job IDs."""
+    by_id = {}
+    repeats = 0
+    for row in records:
+        repeats += row["job_id"] in by_id
+        by_id[row["job_id"]] = row
+
+    # Keep the earliest attempt's evidence. Pair copies one-for-one so two
+    # simultaneous jobs in the same attempt can never erase each other.
+    occurrences = Counter()
+    unique = {}
+    for row in sorted(by_id.values(), key=lambda r: (r.get("attempt") or 0, r["job_id"])):
+        start = row.get("started_at")
+        if not start or start >= row["completed_at"] or not row.get("attempt") or not row.get("run_id"):
+            unique[row["job_id"]] = row
+            continue
+        execution = (row["run_id"], row["machine"], start, row["completed_at"],
+                     row["step_s"], row["conclusion"])
+        key = (execution, row["attempt"])
+        occurrences[key] += 1
+        unique.setdefault((execution, occurrences[key]), row)
+    if audit is not None:
+        audit.update(repeated_ids=repeats, rerun_copies=len(by_id) - len(unique))
+    return sorted(unique.values(), key=lambda r: (r["completed_at"], r["job_id"]))
 
 
 def by_machine(records):
@@ -145,7 +167,8 @@ def replay(records, out_dir=Path("out"), skipped_runs=0, archive=None):
     leads = {host: {"first_flag": None, "hours_before": None} for host in sorted(ISSUE_SLOW)}
     issue_day = ISSUE_FILED[:10]
     periods = {title: [] for title in WINDOWS[:2]}
-    for r in ordered(records):
+    deduplication = {}
+    for r in ordered(records, deduplication):
         day = r["completed_at"][:10]
         if day < issue_day:
             periods[WINDOWS[0]].append(r)
@@ -189,7 +212,8 @@ def replay(records, out_dir=Path("out"), skipped_runs=0, archive=None):
                               "false_alarms": sorted(flagged & ISSUE_HEALTHY),
                               "unlisted": sorted(flagged - ISSUE_SLOW - ISSUE_HEALTHY), "coverage": coverage,
                               "outcomes": failure_rates(at_completion), "outcomes_at_start": failure_rates(at_start)}
-    result = {"windows": windows, "events": events, "lead_times": leads, "skipped_runs": skipped_runs}
+    result = {"windows": windows, "events": events, "lead_times": leads, "skipped_runs": skipped_runs,
+              "deduplication": deduplication}
     if archive is not None:
         result["archive"] = archive
     save_files(Path(out_dir), {"replay.md": replay_markdown(result),
@@ -198,7 +222,10 @@ def replay(records, out_dir=Path("out"), skipped_runs=0, archive=None):
 
 
 def replay_markdown(result):
+    counts = result["deduplication"]
     report = ["# Replay", f"Runs skipped because the step was missing: {result['skipped_runs']}",
+              (f"Timed rows removed across all windows: {counts['repeated_ids']:,} repeated job IDs "
+               f"and {counts['rerun_copies']:,} rerun copies with different IDs."),
               ("Jobs are grouped by completion date (UTC). Failure rates use the flag state "
                "strictly before each job started. Replay assumes each completed job was immediately "
                "visible. The live detector polls completed workflows every two hours, so an actual "
@@ -345,7 +372,9 @@ def run(state_dir, out_dir, fetch):
     history = [json.loads(line) for line in saved("history.jsonl", "").splitlines()]
     history.extend(fetch_new(fetch, checkpoint))
     current = now()
-    history = [r for r in ordered(history) if r["completed_at"] >= stamp(current - timedelta(days=KEEP_DAYS))]
+    cutoff = stamp(current - timedelta(days=KEEP_DAYS))
+    counts = {}
+    history = ordered((r for r in history if r["completed_at"] >= cutoff), counts)
     fresh_since = stamp(current - timedelta(hours=STALE_HOURS))
     if not history or history[-1]["completed_at"] < fresh_since:
         raise DetectorError("no windows-gfx1151 sanity-step data in 48 h: label renamed or CI idle?")
@@ -374,7 +403,14 @@ def run(state_dir, out_dir, fetch):
     new = sorted(open_incidents - previous)
     recovered = sorted(previous - open_incidents)
     rows.sort(key=lambda row: (row[2] != "open", row[1] != "Flagged", row[0]))
+    conditions = Counter(row[1] for row in rows)
     report = ["# Slow test machine status", f"Generated {stamp(current)}",
+              (f"**{conditions['Flagged']} flagged** · {conditions['Clear']} clear · "
+               f"{conditions['Stale']} stale · {conditions['Insufficient data']} with insufficient data"),
+              (f"**{sum(row[3] for row in rows):,} distinct checks in {STALE_HOURS} h.** "
+               f"Latest completion {history[-1]['completed_at']}. "
+               f"This poll removed {counts['repeated_ids']:,} repeated job IDs and "
+               f"{counts['rerun_copies']:,} rerun copies from combined history."),
               (f"A current assessment needs {RULE['min_jobs']} timed checks in the past {STALE_HOURS} hours. "
                f"A median of at least {RULE['threshold_s']} s flags the machine. The median and failures "
                f"use up to the last {RULE['window']} jobs. A gap over {STALE_HOURS} hours starts a new sample. "
@@ -382,17 +418,25 @@ def run(state_dir, out_dir, fetch):
               table(["Machine", "Condition", "Incident", f"Checks in {STALE_HOURS} h", "Last median (s)",
                      "Failures in sample", "Last seen (UTC)"], rows),
               "Recovered: " + (", ".join(recovered) or "none")]
-    outputs = {"status.md": "\n\n".join(report) + "\n"}
     advice = (f"Open the linked jobs and compare the `{STEP}` step with a recent passing "
               "job on another runner with the same label. Check which step failed before rerunning a job.")
-    evidence = {host: table(["Job (oldest first)", "Sanity step (s)"], [
-        (f"[{r['job_id']}](https://github.com/{REPO}/actions/runs/{r['run_id']}/job/{r['job_id']})", r["step_s"])
-        for r in live_window(groups[host])]) for host in new}
+    evidence = {}
+    for host, condition, *_ in rows:
+        if condition == "Flagged":
+            evidence[host] = table(["Job", "Finished (UTC)", "Sanity step (s)", "Job result"], [
+                (f"[{r['job_id']}](https://github.com/{REPO}/actions/runs/{r['run_id']}/job/{r['job_id']})",
+                 r["completed_at"], r["step_s"], r["conclusion"]) for r in live_window(groups[host])])
+    outputs = {}
     if new:
         alert = ["Slow test machine flagged: " + ", ".join(new), advice]
         for host in new:
             alert += [f"## {host}", evidence[host]]
         outputs["alert.md"] = "\n\n".join([*alert, report[-1]]) + "\n"
+    if evidence:
+        report += ["## Current flag evidence", advice]
+        for host, jobs in evidence.items():
+            report.append(f"<details>\n<summary>{host}</summary>\n\n{jobs}\n\n</details>")
+    outputs["status.md"] = "\n\n".join(report) + "\n"
     # One issue body per machine; line 1 is the issue title the workflow matches on.
     for number, host in enumerate(new, 1):
         outputs[f"issue-{number}.md"] = "\n\n".join([f"Slow test machine flagged: {host}", advice, evidence[host]]) + "\n"

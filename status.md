@@ -1,16 +1,16 @@
 # Slow test machine status
 
-Generated 2026-12-15T15:40:50Z
+Generated 2026-12-15T17:41:51Z
 
 **12 flagged** · 7 clear · 7 stale · 0 with insufficient data
 
-**932 distinct checks in 48 h.** Latest completion 2026-12-15T13:43:15Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
+**933 distinct checks in 48 h.** Latest completion 2026-12-15T13:43:15Z. This poll removed 0 repeated job IDs and 1 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
 | Machine | Condition | Incident | Checks in 48 h | Last median (s) | Failures in sample | Last seen (UTC) |
 | --- | --- | --- | --- | --- | --- | --- |
-| wshctr-halo-b46-08 | Flagged | open | 42 | 2 | 0 | 2026-12-15T12:25:58Z |
+| wshctr-halo-b46-08 | Flagged | open | 43 | 3 | 0 | 2026-12-15T13:30:51Z |
 | wshctr-halobox-b48-05 | Flagged | open | 25 | 11 | 2 | 2026-12-15T12:25:17Z |
 | wshsh11 | Flagged | open | 30 | 22 | 1 | 2026-12-15T12:26:28Z |
 | wshsh14 | Flagged | open | 24 | 12 | 0 | 2026-12-15T12:54:58Z |
@@ -48,11 +48,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [152374656422](https://github.com/ROCm/TheRock/actions/runs/49485477002/job/152374656422) | 2026-12-15T08:30:59Z | 2 | success |
 | [152374657478](https://github.com/ROCm/TheRock/actions/runs/49485477002/job/152374657478) | 2026-12-15T08:46:53Z | 2 | success |
 | [152383924218](https://github.com/ROCm/TheRock/actions/runs/49485458819/job/152383924218) | 2026-12-15T08:51:59Z | 3 | success |
 | [152486100044](https://github.com/ROCm/TheRock/actions/runs/49512975032/job/152486100044) | 2026-12-15T11:39:22Z | 2 | success |
 | [152486100008](https://github.com/ROCm/TheRock/actions/runs/49512975032/job/152486100008) | 2026-12-15T12:25:58Z | 3 | success |
+| [152557532879](https://github.com/ROCm/TheRock/actions/runs/49537186068/job/152557532879) | 2026-12-15T13:30:51Z | 3 | success |
 
 </details>
 
@@ -199,4 +199,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 31](https://github.com/auppari81/slow-machine-detector/actions/runs/49578705660) · [Code 92c6fe8](https://github.com/auppari81/slow-machine-detector/commit/92c6fe8c4ffc5d23ffcb1636b3b0e35879221d3a)
+[Run 32](https://github.com/auppari81/slow-machine-detector/actions/runs/49605078281) · [Code 92c6fe8](https://github.com/auppari81/slow-machine-detector/commit/92c6fe8c4ffc5d23ffcb1636b3b0e35879221d3a)

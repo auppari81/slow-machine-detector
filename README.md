@@ -29,7 +29,7 @@ Historical replay sees each job at completion. The two-hour monitor sees jobs af
 
 ## How it operates
 
-The scheduled workflow reads public job metadata for the `windows-gfx1151-gpu-rocm` label in `multi_arch_ci.yml`. It requires two checks in the last 48 hours to declare a current condition. A gap longer than 48 hours starts a new sample. If a flagged runner stops reporting, its incident stays open until fresh checks establish recovery.
+The scheduled workflow reads public job metadata for the `windows-gfx1151-gpu-rocm` label in `multi_arch_ci.yml`. It requires two checks in the last 48 hours to declare a current condition. A gap longer than 48 hours starts a new sample. If a flagged runner stops reporting, its incident stays open until fresh checks establish recovery. A renamed or decommissioned runner is [retired explicitly](RUNBOOK.md#retire-a-renamed-runner).
 
 GitHub Actions opens one issue per flagged machine in the detector's own repository. If that machine is flagged again while its issue is open, the new evidence is added as a comment. The [live dashboard](../../blob/detector-data/status.md) shows distinct checks, discarded copies, and expandable job evidence for every current flag. The footer links to the run and code that produced the report.
 

@@ -28,6 +28,17 @@ RULE = {"window": 5, "threshold_s": 2, "min_jobs": 2}  # Frozen rule values.
 ISSUE_FILED = "2026-12-10T11:35:03Z"
 STALE_HOURS = 48
 KEEP_DAYS = 30
+# Old runner name -> its replacement. These runners were renamed on 12/11 (confirmed by Achi 12/15).
+# ISSUE_SLOW below keeps the old names on purpose: replays score history under the names it used.
+RETIRED = {
+    "wsh8": "wshsh8",
+    "wshshark-strixhalo-2": "wshsh2",
+    "wshshark-strixhalo-6": "wshsh6",
+    "wshshark-strixhalo-11": "wshsh11",
+    "wshshark-strixhalo-14": "wshsh14",
+    "wshshark-strixhalo-15": "wshsh15",
+    "wshshark-strixhalo-16": "wshsh16",
+}
 ISSUE_SLOW = {
     "wsh8", "wshsh3", "wshsh4", "wshshark-strixhalo-2", "wshshark-strixhalo-5",
     "wshshark-strixhalo-6", "wshshark-strixhalo-11", "wshshark-strixhalo-14",
@@ -381,9 +392,15 @@ def run(state_dir, out_dir, fetch):
     groups = by_machine(history)
     open_incidents = previous.copy()
     rows = []
+    retired = []
     for host in groups.keys() | previous:
         jobs = groups[host]
         recent_count = sum(j["completed_at"] >= fresh_since for j in jobs)
+        if host in RETIRED and not recent_count:  # a retired name that reports again is judged normally
+            open_incidents.discard(host)
+            if host in previous:
+                retired.append(host)
+            continue
         window = live_window(jobs)
         durations = [j["step_s"] for j in window]
         if not recent_count:
@@ -401,7 +418,8 @@ def run(state_dir, out_dir, fetch):
                      sum(j["conclusion"] == "failure" for j in window) if window else "—",
                      jobs[-1]["completed_at"] if jobs else "outside retention"))
     new = sorted(open_incidents - previous)
-    recovered = sorted(previous - open_incidents)
+    retired.sort()
+    recovered = sorted(previous - open_incidents - set(retired))
     rows.sort(key=lambda row: (row[2] != "open", row[1] != "Flagged", row[0]))
     conditions = Counter(row[1] for row in rows)
     report = ["# Slow test machine status", f"Generated {stamp(current)}",
@@ -417,6 +435,7 @@ def run(state_dir, out_dir, fetch):
                "An open incident stays open until fresh evidence clears it."),
               table(["Machine", "Condition", "Incident", f"Checks in {STALE_HOURS} h", "Last median (s)",
                      "Failures in sample", "Last seen (UTC)"], rows),
+              *(["Retired: " + ", ".join(f"{host} → {RETIRED[host]}" for host in retired)] if retired else []),
               "Recovered: " + (", ".join(recovered) or "none")]
     advice = (f"Open the linked jobs and compare the `{STEP}` step with a recent passing "
               "job on another runner with the same label. Check which step failed before rerunning a job.")

@@ -134,3 +134,30 @@ class HostHealthTests(unittest.TestCase):
         self.poll(3, observation(8, 3, 8), observation(9, 3, 8), observation(10, 3, 8))
         self.assertEqual([path.read_text().splitlines()[0] for path in self.out.glob("issue-*.md")],
                          ["Slow test machine flagged: runner"])  # cleared, then flagged again
+
+    def test_retired_runner_leaves_dashboard_and_incidents_once_silent(self):
+        self.poll(0, observation(1, -2, 8), observation(2, 0, 8))
+        self.assertTrue((self.out / "alert.md").exists())
+        with patch.dict(detector.RETIRED, {"runner": "new-runner"}, clear=True):
+            report = self.poll(49, observation(3, 49, 0, "new-runner"))
+            self.assertNotIn("| runner |", report)
+            self.assertIn("| new-runner | Insufficient data | — | 1 |", report)
+            self.assertIn("Retired: runner → new-runner", report)
+            self.assertIn("Recovered: none", report)
+            self.assertEqual(json.loads((self.state / "status.json").read_text()), [])
+            report = self.poll(50, observation(4, 50, 0, "new-runner"))
+            self.assertNotIn("| runner |", report)
+            self.assertNotIn("Retired:", report)  # announced once
+
+    def test_retired_runner_without_an_incident_just_disappears(self):
+        with patch.dict(detector.RETIRED, {"runner": "new-runner"}, clear=True):
+            report = self.poll(0, observation(1, -50, 0), observation(2, -1, 0, "new-runner"))
+        self.assertNotIn("| runner |", report)
+        self.assertNotIn("Retired:", report)
+
+    def test_retired_name_that_reports_again_is_judged_like_any_runner(self):
+        self.poll(0, observation(1, -2, 8), observation(2, 0, 8))
+        with patch.dict(detector.RETIRED, {"runner": "new-runner"}, clear=True):
+            report = self.poll(1, observation(3, 1, 8))
+        self.assertIn("| runner | Flagged | open | 3 | 8 |", report)
+        self.assertNotIn("Retired:", report)

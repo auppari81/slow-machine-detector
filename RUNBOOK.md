@@ -9,9 +9,17 @@ Check the generation time and latest job completion on the [dashboard](../../blo
 | Flagged | At least two checks finished in 48 hours and the median crossed the threshold. Inspect the linked jobs. |
 | Clear | Fresh checks put the median below two seconds. A previously open incident appears under **Recovered** for this poll. |
 | Insufficient data | Only one check finished in 48 hours. Wait for a second check before judging the machine. |
-| Stale | The runner produced no timed check in 48 hours. Check whether the runner is still receiving jobs. An existing incident stays open. |
+| Stale | The runner produced no timed check in 48 hours. Check whether the runner is still receiving jobs. An existing incident stays open. If the runner was renamed or decommissioned, [retire it](#retire-a-renamed-runner). |
 
 The **Incident** column tracks detector state across polls. Each machine gets one GitHub issue. If the machine clears and is flagged again while its issue is open, the new evidence is added as a comment. Review the evidence and close the issue manually after confirming recovery; the next flag after that opens a new issue.
+
+### Retire a renamed runner
+
+Only fresh checks under the same name can clear an incident. A renamed runner therefore stays **Stale** with its issue open forever, next to a new name that starts its own sample. Confirm the rename with the runner's owner. Then add the old name and its replacement to `RETIRED` in `detector.py`, using `none` as the replacement for a decommissioned runner.
+
+On the next poll the old name leaves the table and its open incident, and the dashboard lists it once as `Retired: old → new`. The detector does not close issues: close the old name's issue by hand and link the replacement's. Do not edit `status.json` on `detector-data`, because the next poll's push can overwrite it.
+
+A retired name is skipped only while it has no checks in the past 48 hours. If it reports again, it is judged like any other runner, so a mistaken entry cannot hide a live machine. `ISSUE_SLOW` keeps old names because replays score history under the names it used.
 
 ## Local run and replay
 

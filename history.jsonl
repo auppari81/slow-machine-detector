@@ -2873,3 +2873,4 @@
 {"job_id": 153971213632, "run_id": 49803938987, "attempt": 3, "machine": "wshsh14", "completed_at": "2026-12-17T02:49:32Z", "step_s": 12, "conclusion": "failure", "started_at": "2026-12-17T01:47:01Z"}
 {"job_id": 153987875870, "run_id": 49810215672, "attempt": 7, "machine": "CS-ROC-DT043", "completed_at": "2026-12-17T02:53:21Z", "step_s": 1, "conclusion": "failure", "started_at": "2026-12-17T02:21:42Z"}
 {"job_id": 153958778056, "run_id": 49840354734, "attempt": 3, "machine": "wshsh8", "completed_at": "2026-12-17T03:26:22Z", "step_s": 21, "conclusion": "failure", "started_at": "2026-12-17T01:21:38Z"}
+{"job_id": 154034745527, "run_id": 49810215672, "attempt": 8, "machine": "wshsh11", "completed_at": "2026-12-17T04:39:48Z", "step_s": 20, "conclusion": "failure", "started_at": "2026-12-17T04:04:54Z"}

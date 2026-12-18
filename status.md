@@ -1,10 +1,10 @@
 # Slow test machine status
 
-Generated 2026-12-18T05:44:27Z
+Generated 2026-12-18T07:44:26Z
 
 **13 flagged** · 7 clear · 7 stale · 0 with insufficient data
 
-**886 distinct checks in 48 h.** Latest completion 2026-12-18T02:55:53Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
+**881 distinct checks in 48 h.** Latest completion 2026-12-18T02:55:53Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
@@ -12,17 +12,17 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | --- | --- | --- | --- | --- | --- | --- |
 | wshctr-halo-b46-08 | Flagged | open | 44 | 3 | 3 | 2026-12-17T21:57:40Z |
 | wshctr-halobox-b13-01 | Flagged | open | 75 | 5 | 5 | 2026-12-17T15:16:38Z |
-| wshctr-halobox-b48-05 | Flagged | open | 24 | 11 | 4 | 2026-12-17T23:46:30Z |
-| wshsh11 | Flagged | open | 24 | 21 | 3 | 2026-12-18T02:27:55Z |
+| wshctr-halobox-b48-05 | Flagged | open | 23 | 11 | 4 | 2026-12-17T23:46:30Z |
+| wshsh11 | Flagged | open | 23 | 21 | 3 | 2026-12-18T02:27:55Z |
 | wshsh14 | Flagged | open | 24 | 12 | 3 | 2026-12-18T02:25:51Z |
 | wshsh15 | Flagged | open | 32 | 7 | 2 | 2026-12-18T02:55:38Z |
 | wshsh16 | Flagged | open | 30 | 12 | 3 | 2026-12-18T02:09:18Z |
 | wshsh2 | Flagged | open | 27 | 10 | 0 | 2026-12-17T21:59:13Z |
-| wshsh3 | Flagged | open | 19 | 11 | 4 | 2026-12-18T02:24:16Z |
+| wshsh3 | Flagged | open | 18 | 11 | 4 | 2026-12-18T02:24:16Z |
 | wshsh4 | Flagged | open | 28 | 11 | 4 | 2026-12-17T23:46:35Z |
 | wshsh5 | Flagged | open | 23 | 12 | 2 | 2026-12-18T02:55:53Z |
-| wshsh6 | Flagged | open | 25 | 19 | 4 | 2026-12-18T02:26:47Z |
-| wshsh8 | Flagged | open | 26 | 17 | 3 | 2026-12-18T01:17:42Z |
+| wshsh6 | Flagged | open | 24 | 19 | 4 | 2026-12-18T02:26:47Z |
+| wshsh8 | Flagged | open | 25 | 17 | 3 | 2026-12-18T01:17:42Z |
 | wsh8 | Stale | open | 0 | 19 | 2 | 2026-12-11T08:59:28Z |
 | wshshark-strixhalo-11 | Stale | open | 0 | 15.5 | 1 | 2026-12-11T07:13:27Z |
 | wshshark-strixhalo-14 | Stale | open | 0 | 12.5 | 1 | 2026-12-11T05:43:13Z |
@@ -213,4 +213,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 69](https://github.com/auppari81/slow-machine-detector/actions/runs/50234423149) · [Code 92c6fe8](https://github.com/auppari81/slow-machine-detector/commit/92c6fe8c4ffc5d23ffcb1636b3b0e35879221d3a)
+[Run 70](https://github.com/auppari81/slow-machine-detector/actions/runs/50250524576) · [Code 92c6fe8](https://github.com/auppari81/slow-machine-detector/commit/92c6fe8c4ffc5d23ffcb1636b3b0e35879221d3a)

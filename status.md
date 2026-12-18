@@ -1,28 +1,28 @@
 # Slow test machine status
 
-Generated 2026-12-18T15:45:28Z
+Generated 2026-12-18T17:49:19Z
 
 **13 flagged** · 7 clear · 7 stale · 0 with insufficient data
 
-**824 distinct checks in 48 h.** Latest completion 2026-12-18T11:12:13Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
+**718 distinct checks in 48 h.** Latest completion 2026-12-18T11:12:13Z. This poll removed 9 repeated job IDs and 9 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
 | Machine | Condition | Incident | Checks in 48 h | Last median (s) | Failures in sample | Last seen (UTC) |
 | --- | --- | --- | --- | --- | --- | --- |
-| wshctr-halo-b46-08 | Flagged | open | 40 | 3 | 1 | 2026-12-18T05:34:27Z |
-| wshctr-halobox-b13-01 | Flagged | open | 74 | 5 | 5 | 2026-12-17T15:16:38Z |
-| wshctr-halobox-b48-05 | Flagged | open | 18 | 11 | 4 | 2026-12-18T06:20:44Z |
+| wshctr-halo-b46-08 | Flagged | open | 35 | 3 | 1 | 2026-12-18T05:34:27Z |
+| wshctr-halobox-b13-01 | Flagged | open | 52 | 5 | 5 | 2026-12-17T15:16:38Z |
+| wshctr-halobox-b48-05 | Flagged | open | 13 | 11 | 4 | 2026-12-18T06:20:44Z |
 | wshsh11 | Flagged | open | 23 | 21 | 3 | 2026-12-18T08:45:54Z |
 | wshsh14 | Flagged | open | 20 | 12 | 3 | 2026-12-18T02:25:51Z |
-| wshsh15 | Flagged | open | 27 | 8 | 4 | 2026-12-18T07:35:54Z |
-| wshsh16 | Flagged | open | 31 | 12 | 2 | 2026-12-18T11:04:02Z |
-| wshsh2 | Flagged | open | 28 | 10 | 2 | 2026-12-18T07:33:20Z |
-| wshsh3 | Flagged | open | 15 | 11 | 4 | 2026-12-18T05:54:27Z |
+| wshsh15 | Flagged | open | 26 | 8 | 4 | 2026-12-18T07:35:54Z |
+| wshsh16 | Flagged | open | 26 | 12 | 2 | 2026-12-18T11:04:02Z |
+| wshsh2 | Flagged | open | 25 | 10 | 2 | 2026-12-18T07:33:20Z |
+| wshsh3 | Flagged | open | 13 | 11 | 4 | 2026-12-18T05:54:27Z |
 | wshsh4 | Flagged | open | 23 | 11 | 4 | 2026-12-18T06:43:46Z |
 | wshsh5 | Flagged | open | 23 | 12 | 2 | 2026-12-18T05:05:34Z |
 | wshsh6 | Flagged | open | 21 | 19 | 4 | 2026-12-18T09:33:30Z |
-| wshsh8 | Flagged | open | 23 | 17 | 5 | 2026-12-18T10:28:06Z |
+| wshsh8 | Flagged | open | 22 | 17 | 5 | 2026-12-18T10:28:06Z |
 | wsh8 | Stale | open | 0 | 19 | 2 | 2026-12-11T08:59:28Z |
 | wshshark-strixhalo-11 | Stale | open | 0 | 15.5 | 1 | 2026-12-11T07:13:27Z |
 | wshshark-strixhalo-14 | Stale | open | 0 | 12.5 | 1 | 2026-12-11T05:43:13Z |
@@ -30,13 +30,13 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | wshshark-strixhalo-16 | Stale | open | 0 | 12 | 2 | 2026-12-11T08:58:20Z |
 | wshshark-strixhalo-2 | Stale | open | 0 | 10.5 | 2 | 2026-12-11T09:07:07Z |
 | wshshark-strixhalo-6 | Stale | open | 0 | 19 | 1 | 2026-12-11T09:14:26Z |
-| CS-ROC-DT041 | Clear | — | 59 | 1 | 0 | 2026-12-18T11:12:13Z |
-| CS-ROC-DT043 | Clear | — | 55 | 1 | 0 | 2026-12-18T05:01:25Z |
-| CS-RORDMZ-DT218 | Clear | — | 65 | 0 | 0 | 2026-12-18T07:08:05Z |
-| CS-RORDMZ-DT238 | Clear | — | 64 | 0 | 0 | 2026-12-18T07:16:36Z |
-| CS-RORDMZ-DT240 | Clear | — | 74 | 0 | 0 | 2026-12-18T10:05:38Z |
-| CS-RORDMZ-DT242 | Clear | — | 68 | 1 | 0 | 2026-12-18T09:18:43Z |
-| CS-RORDMZ-DT244 | Clear | — | 73 | 0 | 0 | 2026-12-18T09:32:05Z |
+| CS-ROC-DT041 | Clear | — | 53 | 1 | 0 | 2026-12-18T11:12:13Z |
+| CS-ROC-DT043 | Clear | — | 45 | 1 | 0 | 2026-12-18T05:01:25Z |
+| CS-RORDMZ-DT218 | Clear | — | 57 | 0 | 0 | 2026-12-18T07:08:05Z |
+| CS-RORDMZ-DT238 | Clear | — | 51 | 0 | 0 | 2026-12-18T07:16:36Z |
+| CS-RORDMZ-DT240 | Clear | — | 66 | 0 | 0 | 2026-12-18T10:05:38Z |
+| CS-RORDMZ-DT242 | Clear | — | 58 | 1 | 0 | 2026-12-18T09:18:43Z |
+| CS-RORDMZ-DT244 | Clear | — | 66 | 0 | 0 | 2026-12-18T09:32:05Z |
 
 Recovered: none
 
@@ -213,4 +213,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 75](https://github.com/auppari81/slow-machine-detector/actions/runs/50330003069) · [Code 92c6fe8](https://github.com/auppari81/slow-machine-detector/commit/92c6fe8c4ffc5d23ffcb1636b3b0e35879221d3a)
+[Run 77](https://github.com/auppari81/slow-machine-detector/actions/runs/50352855559) · [Code 92c6fe8](https://github.com/auppari81/slow-machine-detector/commit/92c6fe8c4ffc5d23ffcb1636b3b0e35879221d3a)

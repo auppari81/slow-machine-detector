@@ -3383,3 +3383,10 @@
 {"job_id": 154834001660, "run_id": 50133779708, "attempt": 2, "machine": "wshsh11", "completed_at": "2026-12-18T02:27:55Z", "step_s": 21, "conclusion": "failure", "started_at": "2026-12-18T01:52:55Z"}
 {"job_id": 154834002601, "run_id": 50133779708, "attempt": 2, "machine": "wshsh15", "completed_at": "2026-12-18T02:55:38Z", "step_s": 9, "conclusion": "failure", "started_at": "2026-12-18T01:51:50Z"}
 {"job_id": 154834002024, "run_id": 50133779708, "attempt": 2, "machine": "wshsh5", "completed_at": "2026-12-18T02:55:53Z", "step_s": 12, "conclusion": "failure", "started_at": "2026-12-18T01:51:50Z"}
+{"job_id": 154911560214, "run_id": 50133779708, "attempt": 3, "machine": "CS-RORDMZ-DT242", "completed_at": "2026-12-18T05:03:45Z", "step_s": 0, "conclusion": "success", "started_at": "2026-12-18T04:59:33Z"}
+{"job_id": 154911561813, "run_id": 50133779708, "attempt": 3, "machine": "CS-RORDMZ-DT242", "completed_at": "2026-12-18T05:14:35Z", "step_s": 0, "conclusion": "success", "started_at": "2026-12-18T05:03:51Z"}
+{"job_id": 154911561856, "run_id": 50133779708, "attempt": 3, "machine": "CS-ROC-DT041", "completed_at": "2026-12-18T05:14:44Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-18T05:04:41Z"}
+{"job_id": 154911560624, "run_id": 50133779708, "attempt": 3, "machine": "CS-RORDMZ-DT218", "completed_at": "2026-12-18T05:17:15Z", "step_s": 0, "conclusion": "success", "started_at": "2026-12-18T05:02:01Z"}
+{"job_id": 154911560936, "run_id": 50133779708, "attempt": 3, "machine": "CS-RORDMZ-DT244", "completed_at": "2026-12-18T05:20:21Z", "step_s": 0, "conclusion": "success", "started_at": "2026-12-18T05:03:36Z"}
+{"job_id": 154911560178, "run_id": 50133779708, "attempt": 3, "machine": "wshctr-halo-b46-08", "completed_at": "2026-12-18T05:34:27Z", "step_s": 3, "conclusion": "failure", "started_at": "2026-12-18T05:01:41Z"}
+{"job_id": 154965414780, "run_id": 50133779708, "attempt": 4, "machine": "wshsh15", "completed_at": "2026-12-18T07:35:54Z", "step_s": 8, "conclusion": "failure", "started_at": "2026-12-18T07:02:01Z"}

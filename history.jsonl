@@ -3780,3 +3780,4 @@
 {"job_id": 155725648503, "run_id": 50303462061, "attempt": 5, "machine": "CS-RORDMZ-DT244", "completed_at": "2026-12-19T09:27:28Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-19T09:18:34Z"}
 {"job_id": 155698184312, "run_id": 50447527199, "attempt": 1, "machine": "wshsh16", "completed_at": "2026-12-19T09:35:28Z", "step_s": 12, "conclusion": "failure", "started_at": "2026-12-19T07:32:50Z"}
 {"job_id": 155698184610, "run_id": 50447527199, "attempt": 1, "machine": "wshsh2", "completed_at": "2026-12-19T09:55:02Z", "step_s": 10, "conclusion": "success", "started_at": "2026-12-19T07:54:18Z"}
+{"job_id": 155804427312, "run_id": 50303462061, "attempt": 6, "machine": "wshsh3", "completed_at": "2026-12-19T14:08:22Z", "step_s": 10, "conclusion": "success", "started_at": "2026-12-19T13:43:51Z"}

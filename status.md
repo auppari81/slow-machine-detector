@@ -1,28 +1,28 @@
 # Slow test machine status
 
-Generated 2026-12-19T19:59:34Z
+Generated 2026-12-19T21:50:37Z
 
 **13 flagged** · 7 clear · 7 stale · 0 with insufficient data
 
-**546 distinct checks in 48 h.** Latest completion 2026-12-19T18:04:19Z. This poll removed 60 repeated job IDs and 162 rerun copies from combined history.
+**575 distinct checks in 48 h.** Latest completion 2026-12-19T21:23:15Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
 | Machine | Condition | Incident | Checks in 48 h | Last median (s) | Failures in sample | Last seen (UTC) |
 | --- | --- | --- | --- | --- | --- | --- |
-| wshctr-halo-b46-08 | Flagged | open | 17 | 4 | 1 | 2026-12-19T08:57:40Z |
-| wshctr-halobox-b13-01 | Flagged | open | 18 | 6 | 1 | 2026-12-19T14:04:32Z |
-| wshctr-halobox-b48-05 | Flagged | open | 12 | 11 | 3 | 2026-12-19T14:17:17Z |
-| wshsh11 | Flagged | open | 18 | 21 | 4 | 2026-12-19T17:35:54Z |
-| wshsh14 | Flagged | open | 17 | 12 | 3 | 2026-12-19T16:24:17Z |
-| wshsh15 | Flagged | open | 23 | 8 | 3 | 2026-12-19T08:36:43Z |
-| wshsh16 | Flagged | open | 18 | 12 | 4 | 2026-12-19T15:47:59Z |
-| wshsh2 | Flagged | open | 18 | 10 | 0 | 2026-12-19T09:55:02Z |
-| wshsh3 | Flagged | open | 20 | 11 | 4 | 2026-12-19T16:53:52Z |
-| wshsh4 | Flagged | open | 21 | 11 | 3 | 2026-12-19T18:04:19Z |
-| wshsh5 | Flagged | open | 16 | 12 | 4 | 2026-12-19T14:22:14Z |
-| wshsh6 | Flagged | open | 19 | 20 | 4 | 2026-12-19T14:19:24Z |
-| wshsh8 | Flagged | open | 18 | 17 | 2 | 2026-12-19T14:48:37Z |
+| wshctr-halo-b46-08 | Flagged | open | 19 | 3 | 0 | 2026-12-19T20:01:50Z |
+| wshctr-halobox-b13-01 | Flagged | open | 24 | 5 | 0 | 2026-12-19T19:41:22Z |
+| wshctr-halobox-b48-05 | Flagged | open | 14 | 11 | 4 | 2026-12-19T20:49:12Z |
+| wshsh11 | Flagged | open | 16 | 21 | 5 | 2026-12-19T20:33:55Z |
+| wshsh14 | Flagged | open | 19 | 13 | 2 | 2026-12-19T19:56:15Z |
+| wshsh15 | Flagged | open | 20 | 8 | 3 | 2026-12-19T08:36:43Z |
+| wshsh16 | Flagged | open | 18 | 12 | 4 | 2026-12-19T20:18:51Z |
+| wshsh2 | Flagged | open | 18 | 11 | 1 | 2026-12-19T20:10:54Z |
+| wshsh3 | Flagged | open | 23 | 11 | 3 | 2026-12-19T20:50:31Z |
+| wshsh4 | Flagged | open | 21 | 11 | 2 | 2026-12-19T20:52:43Z |
+| wshsh5 | Flagged | open | 18 | 12 | 2 | 2026-12-19T19:31:55Z |
+| wshsh6 | Flagged | open | 23 | 19 | 1 | 2026-12-19T21:23:15Z |
+| wshsh8 | Flagged | open | 17 | 17 | 2 | 2026-12-19T20:11:26Z |
 | wsh8 | Stale | open | 0 | 19 | 2 | 2026-12-11T08:59:28Z |
 | wshshark-strixhalo-11 | Stale | open | 0 | 15.5 | 1 | 2026-12-11T07:13:27Z |
 | wshshark-strixhalo-14 | Stale | open | 0 | 12.5 | 1 | 2026-12-11T05:43:13Z |
@@ -30,13 +30,13 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | wshshark-strixhalo-16 | Stale | open | 0 | 12 | 2 | 2026-12-11T08:58:20Z |
 | wshshark-strixhalo-2 | Stale | open | 0 | 10.5 | 2 | 2026-12-11T09:07:07Z |
 | wshshark-strixhalo-6 | Stale | open | 0 | 19 | 1 | 2026-12-11T09:14:26Z |
-| CS-ROC-DT041 | Clear | — | 47 | 0 | 0 | 2026-12-19T16:04:21Z |
-| CS-ROC-DT043 | Clear | — | 33 | 1 | 0 | 2026-12-19T08:20:41Z |
-| CS-RORDMZ-DT218 | Clear | — | 38 | 1 | 0 | 2026-12-19T14:05:41Z |
-| CS-RORDMZ-DT238 | Clear | — | 39 | 0 | 0 | 2026-12-19T15:54:57Z |
-| CS-RORDMZ-DT240 | Clear | — | 51 | 1 | 1 | 2026-12-19T13:53:23Z |
-| CS-RORDMZ-DT242 | Clear | — | 53 | 0 | 0 | 2026-12-19T15:54:23Z |
-| CS-RORDMZ-DT244 | Clear | — | 50 | 1 | 0 | 2026-12-19T13:52:51Z |
+| CS-ROC-DT041 | Clear | — | 48 | 0 | 0 | 2026-12-19T19:38:42Z |
+| CS-ROC-DT043 | Clear | — | 31 | 1 | 1 | 2026-12-19T19:45:28Z |
+| CS-RORDMZ-DT218 | Clear | — | 45 | 0 | 0 | 2026-12-19T19:50:03Z |
+| CS-RORDMZ-DT238 | Clear | — | 49 | 0 | 0 | 2026-12-19T19:35:46Z |
+| CS-RORDMZ-DT240 | Clear | — | 51 | 1 | 0 | 2026-12-19T19:40:08Z |
+| CS-RORDMZ-DT242 | Clear | — | 53 | 1 | 0 | 2026-12-19T19:37:43Z |
+| CS-RORDMZ-DT244 | Clear | — | 48 | 0 | 0 | 2026-12-19T19:38:07Z |
 
 Recovered: none
 
@@ -49,11 +49,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155369073936](https://github.com/ROCm/TheRock/actions/runs/50333115034/job/155369073936) | 2026-12-18T19:41:20Z | 3 | success |
-| [155581364335](https://github.com/ROCm/TheRock/actions/runs/50356952951/job/155581364335) | 2026-12-19T01:27:39Z | 4 | success |
-| [155660980193](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155660980193) | 2026-12-19T05:33:43Z | 4 | success |
-| [155698184281](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184281) | 2026-12-19T08:08:28Z | 4 | success |
-| [155702052411](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155702052411) | 2026-12-19T08:57:40Z | 7 | failure |
+| [155887586396](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586396) | 2026-12-19T18:13:35Z | 4 | success |
+| [155887586737](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586737) | 2026-12-19T18:33:33Z | 3 | success |
+| [155887587035](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887587035) | 2026-12-19T18:56:28Z | 4 | success |
+| [155899300917](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899300917) | 2026-12-19T19:14:05Z | 3 | success |
+| [155899301202](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899301202) | 2026-12-19T20:01:50Z | 3 | success |
 
 </details>
 
@@ -62,11 +62,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155581364615](https://github.com/ROCm/TheRock/actions/runs/50356952951/job/155581364615) | 2026-12-19T01:23:20Z | 5 | success |
-| [155581364350](https://github.com/ROCm/TheRock/actions/runs/50356952951/job/155581364350) | 2026-12-19T01:26:11Z | 6 | success |
-| [155660980329](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155660980329) | 2026-12-19T05:43:35Z | 5 | success |
-| [155698184579](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184579) | 2026-12-19T09:04:39Z | 6 | failure |
-| [155804506773](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155804506773) | 2026-12-19T14:04:32Z | 6 | success |
+| [155887586419](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586419) | 2026-12-19T18:38:10Z | 5 | success |
+| [155887586722](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586722) | 2026-12-19T19:03:37Z | 5 | success |
+| [155899300900](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899300900) | 2026-12-19T19:13:36Z | 6 | success |
+| [155899301059](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899301059) | 2026-12-19T19:23:13Z | 5 | success |
+| [155899301356](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899301356) | 2026-12-19T19:41:22Z | 5 | success |
 
 </details>
 
@@ -75,11 +75,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155344984263](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155344984263) | 2026-12-18T20:39:13Z | 11 | failure |
-| [155581364064](https://github.com/ROCm/TheRock/actions/runs/50356952951/job/155581364064) | 2026-12-19T01:22:34Z | 11 | success |
-| [155581364553](https://github.com/ROCm/TheRock/actions/runs/50356952951/job/155581364553) | 2026-12-19T01:31:41Z | 11 | success |
 | [155698184402](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184402) | 2026-12-19T08:34:52Z | 12 | failure |
 | [155804507307](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155804507307) | 2026-12-19T14:17:17Z | 11 | failure |
+| [155887586178](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586178) | 2026-12-19T18:14:35Z | 11 | success |
+| [155887586762](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586762) | 2026-12-19T18:46:56Z | 11 | failure |
+| [155899300786](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899300786) | 2026-12-19T20:49:12Z | 11 | failure |
 
 </details>
 
@@ -88,11 +88,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155581364311](https://github.com/ROCm/TheRock/actions/runs/50356952951/job/155581364311) | 2026-12-19T01:35:35Z | 21 | success |
 | [155660980323](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155660980323) | 2026-12-19T05:57:52Z | 21 | failure |
 | [155698184359](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184359) | 2026-12-19T08:06:56Z | 22 | failure |
 | [155702052310](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155702052310) | 2026-12-19T08:41:33Z | 21 | failure |
 | [155865748252](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155865748252) | 2026-12-19T17:35:54Z | 21 | failure |
+| [155887586886](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586886) | 2026-12-19T20:33:55Z | 24 | failure |
 
 </details>
 
@@ -101,11 +101,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155660980336](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155660980336) | 2026-12-19T05:57:09Z | 12 | failure |
-| [155698184203](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184203) | 2026-12-19T07:38:05Z | 12 | success |
-| [155698184570](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184570) | 2026-12-19T08:11:10Z | 12 | failure |
 | [155698184784](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184784) | 2026-12-19T08:41:55Z | 13 | success |
 | [155843310944](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155843310944) | 2026-12-19T16:24:17Z | 12 | failure |
+| [155887586317](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586317) | 2026-12-19T18:40:57Z | 12 | success |
+| [155899300849](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899300849) | 2026-12-19T19:32:30Z | 13 | failure |
+| [155899301584](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899301584) | 2026-12-19T19:56:15Z | 13 | success |
 
 </details>
 
@@ -127,11 +127,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155369074422](https://github.com/ROCm/TheRock/actions/runs/50333115034/job/155369074422) | 2026-12-18T19:49:14Z | 12 | failure |
-| [155581364272](https://github.com/ROCm/TheRock/actions/runs/50356952951/job/155581364272) | 2026-12-19T01:26:28Z | 12 | success |
 | [155660980313](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155660980313) | 2026-12-19T07:26:45Z | 13 | failure |
 | [155698184312](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184312) | 2026-12-19T09:35:28Z | 12 | failure |
 | [155804507613](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155804507613) | 2026-12-19T15:47:59Z | 13 | failure |
+| [155887586063](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586063) | 2026-12-19T18:15:47Z | 12 | success |
+| [155887586838](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586838) | 2026-12-19T20:18:51Z | 12 | failure |
 
 </details>
 
@@ -140,11 +140,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155620521838](https://github.com/ROCm/TheRock/actions/runs/50333115034/job/155620521838) | 2026-12-19T05:13:05Z | 10 | success |
 | [155698184305](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184305) | 2026-12-19T07:37:39Z | 15 | success |
 | [155698184673](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184673) | 2026-12-19T07:50:52Z | 11 | success |
 | [155698184469](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184469) | 2026-12-19T07:53:51Z | 10 | success |
 | [155698184610](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184610) | 2026-12-19T09:55:02Z | 10 | success |
+| [155887586242](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586242) | 2026-12-19T20:10:54Z | 11 | failure |
 
 </details>
 
@@ -153,11 +153,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155660979810](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155660979810) | 2026-12-19T06:01:41Z | 11 | failure |
-| [155698184331](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184331) | 2026-12-19T08:06:30Z | 11 | failure |
-| [155698184743](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184743) | 2026-12-19T08:39:30Z | 11 | failure |
-| [155804427312](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155804427312) | 2026-12-19T14:08:22Z | 10 | success |
 | [155843312025](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155843312025) | 2026-12-19T16:53:52Z | 11 | failure |
+| [155887586376](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586376) | 2026-12-19T18:11:22Z | 11 | success |
+| [155887586428](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586428) | 2026-12-19T18:14:51Z | 11 | success |
+| [155887586750](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586750) | 2026-12-19T18:47:48Z | 11 | failure |
+| [155899300661](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899300661) | 2026-12-19T20:50:31Z | 11 | failure |
 
 </details>
 
@@ -166,11 +166,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155620522068](https://github.com/ROCm/TheRock/actions/runs/50333115034/job/155620522068) | 2026-12-19T03:44:22Z | 10 | failure |
-| [155660980391](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155660980391) | 2026-12-19T06:26:52Z | 11 | failure |
-| [155698184639](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184639) | 2026-12-19T08:03:30Z | 10 | success |
 | [155698184815](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184815) | 2026-12-19T08:35:50Z | 11 | success |
 | [155865748299](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155865748299) | 2026-12-19T18:04:19Z | 11 | failure |
+| [155887586065](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586065) | 2026-12-19T18:22:50Z | 10 | success |
+| [155887586749](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586749) | 2026-12-19T18:49:47Z | 10 | success |
+| [155899300768](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899300768) | 2026-12-19T20:52:43Z | 11 | failure |
 
 </details>
 
@@ -179,11 +179,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155581364720](https://github.com/ROCm/TheRock/actions/runs/50356952951/job/155581364720) | 2026-12-19T01:55:51Z | 12 | failure |
-| [155698184414](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184414) | 2026-12-19T08:10:14Z | 12 | failure |
-| [155698184839](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184839) | 2026-12-19T08:14:29Z | 12 | success |
-| [155698184809](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184809) | 2026-12-19T08:47:37Z | 12 | failure |
-| [155804506791](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155804506791) | 2026-12-19T14:22:14Z | 12 | failure |
+| [155887585800](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887585800) | 2026-12-19T18:17:46Z | 13 | success |
+| [155887586721](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586721) | 2026-12-19T18:20:52Z | 12 | success |
+| [155887586702](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586702) | 2026-12-19T18:24:44Z | 12 | success |
+| [155887586932](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586932) | 2026-12-19T18:58:13Z | 12 | failure |
+| [155899300973](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899300973) | 2026-12-19T19:31:55Z | 13 | failure |
 
 </details>
 
@@ -192,11 +192,11 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155369074871](https://github.com/ROCm/TheRock/actions/runs/50333115034/job/155369074871) | 2026-12-18T19:25:40Z | 20 | success |
-| [155620521633](https://github.com/ROCm/TheRock/actions/runs/50333115034/job/155620521633) | 2026-12-19T03:45:26Z | 20 | failure |
-| [155698184380](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184380) | 2026-12-19T08:07:01Z | 23 | failure |
-| [155702052220](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155702052220) | 2026-12-19T08:42:07Z | 19 | failure |
-| [155804507163](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155804507163) | 2026-12-19T14:19:24Z | 21 | failure |
+| [155887586425](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586425) | 2026-12-19T18:42:51Z | 20 | success |
+| [155887587270](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887587270) | 2026-12-19T19:01:40Z | 20 | success |
+| [155899300822](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899300822) | 2026-12-19T19:14:20Z | 19 | success |
+| [155899301132](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899301132) | 2026-12-19T19:19:17Z | 19 | success |
+| [155899301233](https://github.com/ROCm/TheRock/actions/runs/50514777526/job/155899301233) | 2026-12-19T21:23:15Z | 19 | failure |
 
 </details>
 
@@ -205,12 +205,12 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 | Job | Finished (UTC) | Sanity step (s) | Job result |
 | --- | --- | --- | --- |
-| [155660980293](https://github.com/ROCm/TheRock/actions/runs/50303462061/job/155660980293) | 2026-12-19T05:57:23Z | 16 | failure |
 | [155698184616](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184616) | 2026-12-19T07:46:56Z | 17 | success |
 | [155698184595](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184595) | 2026-12-19T07:58:26Z | 17 | success |
 | [155698184694](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155698184694) | 2026-12-19T08:14:56Z | 17 | success |
 | [155804507184](https://github.com/ROCm/TheRock/actions/runs/50447527199/job/155804507184) | 2026-12-19T14:48:37Z | 17 | failure |
+| [155887586225](https://github.com/ROCm/TheRock/actions/runs/50508336426/job/155887586225) | 2026-12-19T20:11:26Z | 16 | failure |
 
 </details>
 
-[Run 94](https://github.com/auppari81/slow-machine-detector/actions/runs/50526245867) · [Code 92c6fe8](https://github.com/auppari81/slow-machine-detector/commit/92c6fe8c4ffc5d23ffcb1636b3b0e35879221d3a)
+[Run 96](https://github.com/auppari81/slow-machine-detector/actions/runs/50543953170) · [Code 92c6fe8](https://github.com/auppari81/slow-machine-detector/commit/92c6fe8c4ffc5d23ffcb1636b3b0e35879221d3a)

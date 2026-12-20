@@ -3928,3 +3928,10 @@
 {"job_id": 155985882138, "run_id": 50508336426, "attempt": 2, "machine": "wshsh4", "completed_at": "2026-12-20T01:23:05Z", "step_s": 10, "conclusion": "failure", "started_at": "2026-12-19T23:19:25Z"}
 {"job_id": 155985882143, "run_id": 50508336426, "attempt": 2, "machine": "wshsh8", "completed_at": "2026-12-20T01:24:14Z", "step_s": 17, "conclusion": "failure", "started_at": "2026-12-19T23:19:25Z"}
 {"job_id": 155985881819, "run_id": 50508336426, "attempt": 2, "machine": "wshsh11", "completed_at": "2026-12-20T01:24:34Z", "step_s": 21, "conclusion": "failure", "started_at": "2026-12-19T23:19:25Z"}
+{"job_id": 156041104970, "run_id": 50508336426, "attempt": 3, "machine": "CS-ROC-DT041", "completed_at": "2026-12-20T02:46:08Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-20T02:38:48Z"}
+{"job_id": 156041105093, "run_id": 50508336426, "attempt": 3, "machine": "CS-ROC-DT041", "completed_at": "2026-12-20T02:57:13Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-20T02:46:12Z"}
+{"job_id": 156041105100, "run_id": 50508336426, "attempt": 3, "machine": "CS-RORDMZ-DT242", "completed_at": "2026-12-20T02:57:25Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-20T02:48:06Z"}
+{"job_id": 156041105197, "run_id": 50508336426, "attempt": 3, "machine": "CS-RORDMZ-DT240", "completed_at": "2026-12-20T03:01:58Z", "step_s": 0, "conclusion": "success", "started_at": "2026-12-20T02:48:15Z"}
+{"job_id": 156041105196, "run_id": 50508336426, "attempt": 3, "machine": "CS-RORDMZ-DT218", "completed_at": "2026-12-20T03:05:51Z", "step_s": 0, "conclusion": "success", "started_at": "2026-12-20T02:51:15Z"}
+{"job_id": 156041105199, "run_id": 50508336426, "attempt": 3, "machine": "wshsh14", "completed_at": "2026-12-20T03:27:41Z", "step_s": 13, "conclusion": "failure", "started_at": "2026-12-20T02:53:50Z"}
+{"job_id": 156057764940, "run_id": 50508336426, "attempt": 4, "machine": "wshsh4", "completed_at": "2026-12-20T04:02:31Z", "step_s": 15, "conclusion": "failure", "started_at": "2026-12-20T03:28:53Z"}

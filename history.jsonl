@@ -4130,3 +4130,11 @@
 {"job_id": 156395413499, "run_id": 50641254138, "attempt": 3, "machine": "wshsh2", "completed_at": "2026-12-20T22:28:02Z", "step_s": 11, "conclusion": "cancelled", "started_at": "2026-12-20T21:43:26Z"}
 {"job_id": 156410755619, "run_id": 50641254138, "attempt": 4, "machine": "CS-ROC-DT041", "completed_at": "2026-12-20T22:34:37Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-20T22:29:33Z"}
 {"job_id": 156410756443, "run_id": 50641254138, "attempt": 4, "machine": "wshctr-halobox-b13-01", "completed_at": "2026-12-20T22:48:18Z", "step_s": 6, "conclusion": "success", "started_at": "2026-12-20T22:29:30Z"}
+{"job_id": 156462892155, "run_id": 50647448517, "attempt": 2, "machine": "CS-RORDMZ-DT218", "completed_at": "2026-12-21T01:12:18Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-21T01:05:59Z"}
+{"job_id": 156462890579, "run_id": 50647448517, "attempt": 2, "machine": "wshsh2", "completed_at": "2026-12-21T01:15:41Z", "step_s": 11, "conclusion": "success", "started_at": "2026-12-21T01:05:59Z"}
+{"job_id": 156462890486, "run_id": 50647448517, "attempt": 2, "machine": "CS-RORDMZ-DT242", "completed_at": "2026-12-21T01:18:19Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-21T01:05:59Z"}
+{"job_id": 156462890161, "run_id": 50647448517, "attempt": 2, "machine": "CS-RORDMZ-DT240", "completed_at": "2026-12-21T01:21:30Z", "step_s": 2, "conclusion": "success", "started_at": "2026-12-21T01:05:59Z"}
+{"job_id": 156462890009, "run_id": 50647448517, "attempt": 2, "machine": "wshsh4", "completed_at": "2026-12-21T01:39:38Z", "step_s": 11, "conclusion": "failure", "started_at": "2026-12-21T01:05:59Z"}
+{"job_id": 156462891793, "run_id": 50647448517, "attempt": 2, "machine": "wshsh11", "completed_at": "2026-12-21T01:41:14Z", "step_s": 21, "conclusion": "failure", "started_at": "2026-12-21T01:05:59Z"}
+{"job_id": 156462891712, "run_id": 50647448517, "attempt": 2, "machine": "wshsh5", "completed_at": "2026-12-21T02:08:50Z", "step_s": 13, "conclusion": "failure", "started_at": "2026-12-21T01:05:59Z"}
+{"job_id": 156462891909, "run_id": 50647448517, "attempt": 2, "machine": "wshsh6", "completed_at": "2026-12-21T03:10:58Z", "step_s": 19, "conclusion": "failure", "started_at": "2026-12-21T01:05:59Z"}

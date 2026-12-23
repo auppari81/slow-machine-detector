@@ -1,10 +1,10 @@
 # Slow test machine status
 
-Generated 2026-12-23T14:56:39Z
+Generated 2026-12-23T16:34:02Z
 
 **14 flagged** · 7 clear · 7 stale · 0 with insufficient data
 
-**983 distinct checks in 48 h.** Latest completion 2026-12-23T13:31:48Z. This poll removed 0 repeated job IDs and 332 rerun copies from combined history.
+**981 distinct checks in 48 h.** Latest completion 2026-12-23T13:31:48Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
@@ -12,10 +12,10 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | --- | --- | --- | --- | --- | --- | --- |
 | wshctr-halo-b46-08 | Flagged | open | 37 | 3 | 2 | 2026-12-23T10:55:52Z |
 | wshctr-halobox-b13-01 | Flagged | open | 61 | 5 | 2 | 2026-12-23T11:40:39Z |
-| wshctr-halobox-b48-05 | Flagged | open | 29 | 11 | 2 | 2026-12-23T08:46:24Z |
+| wshctr-halobox-b48-05 | Flagged | open | 28 | 11 | 2 | 2026-12-23T08:46:24Z |
 | wshsh1 | Flagged | open | 3 | 6 | 0 | 2026-12-23T10:47:11Z |
 | wshsh11 | Flagged | open | 26 | 21 | 3 | 2026-12-23T11:57:16Z |
-| wshsh14 | Flagged | open | 29 | 13 | 2 | 2026-12-23T08:46:38Z |
+| wshsh14 | Flagged | open | 28 | 13 | 2 | 2026-12-23T08:46:38Z |
 | wshsh15 | Flagged | open | 36 | 7 | 2 | 2026-12-23T12:35:58Z |
 | wshsh16 | Flagged | open | 30 | 13 | 3 | 2026-12-23T13:31:48Z |
 | wshsh2 | Flagged | open | 24 | 11 | 3 | 2026-12-23T08:46:33Z |
@@ -225,4 +225,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 153](https://github.com/auppari81/slow-machine-detector/actions/runs/51356976977) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
+[Run 154](https://github.com/auppari81/slow-machine-detector/actions/runs/51382767784) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)

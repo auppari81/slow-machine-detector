@@ -1,10 +1,10 @@
 # Slow test machine status
 
-Generated 2026-12-27T14:43:35Z
+Generated 2026-12-27T16:43:07Z
 
 **13 flagged** · 7 clear · 7 stale · 1 with insufficient data
 
-**211 distinct checks in 48 h.** Latest completion 2026-12-27T12:30:43Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
+**208 distinct checks in 48 h.** Latest completion 2026-12-27T12:30:43Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
@@ -20,9 +20,9 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | wshsh2 | Flagged | open | 7 | 11 | 1 | 2026-12-27T12:08:03Z |
 | wshsh3 | Flagged | open | 10 | 3 | 0 | 2026-12-27T12:05:24Z |
 | wshsh4 | Flagged | open | 5 | 11 | 3 | 2026-12-27T12:30:43Z |
-| wshsh5 | Flagged | open | 9 | 12 | 0 | 2026-12-27T12:04:00Z |
+| wshsh5 | Flagged | open | 7 | 12 | 0 | 2026-12-27T12:04:00Z |
 | wshsh6 | Flagged | open | 4 | 20 | 3 | 2026-12-27T11:54:27Z |
-| wshsh8 | Flagged | open | 6 | 17 | 1 | 2026-12-27T11:44:01Z |
+| wshsh8 | Flagged | open | 5 | 17 | 1 | 2026-12-27T11:44:01Z |
 | wsh8 | Stale | open | 0 | 19 | 2 | 2026-12-11T08:59:28Z |
 | wshsh15 | Insufficient data | open | 1 | 8 | 3 | 2026-12-27T07:26:18Z |
 | wshshark-strixhalo-11 | Stale | open | 0 | 15.5 | 1 | 2026-12-11T07:13:27Z |
@@ -214,4 +214,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 216](https://github.com/auppari81/slow-machine-detector/actions/runs/52124578052) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
+[Run 217](https://github.com/auppari81/slow-machine-detector/actions/runs/52139491850) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)

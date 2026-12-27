@@ -1,10 +1,10 @@
 # Slow test machine status
 
-Generated 2026-12-27T16:43:07Z
+Generated 2026-12-27T18:43:14Z
 
 **13 flagged** · 7 clear · 7 stale · 1 with insufficient data
 
-**208 distinct checks in 48 h.** Latest completion 2026-12-27T12:30:43Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
+**206 distinct checks in 48 h.** Latest completion 2026-12-27T12:30:43Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
@@ -14,9 +14,9 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | wshctr-halobox-b13-01 | Flagged | open | 5 | 5 | 1 | 2026-12-26T10:47:09Z |
 | wshctr-halobox-b48-05 | Flagged | open | 4 | 11 | 1 | 2026-12-27T11:47:24Z |
 | wshsh1 | Flagged | open | 15 | 6 | 0 | 2026-12-27T11:45:18Z |
-| wshsh11 | Flagged | open | 6 | 22 | 0 | 2026-12-26T10:49:52Z |
+| wshsh11 | Flagged | open | 5 | 22 | 0 | 2026-12-26T10:49:52Z |
 | wshsh14 | Flagged | open | 5 | 13 | 2 | 2026-12-27T12:10:20Z |
-| wshsh16 | Flagged | open | 7 | 13 | 1 | 2026-12-27T12:14:26Z |
+| wshsh16 | Flagged | open | 6 | 13 | 1 | 2026-12-27T12:14:26Z |
 | wshsh2 | Flagged | open | 7 | 11 | 1 | 2026-12-27T12:08:03Z |
 | wshsh3 | Flagged | open | 10 | 3 | 0 | 2026-12-27T12:05:24Z |
 | wshsh4 | Flagged | open | 5 | 11 | 3 | 2026-12-27T12:30:43Z |
@@ -214,4 +214,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 217](https://github.com/auppari81/slow-machine-detector/actions/runs/52139491850) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
+[Run 218](https://github.com/auppari81/slow-machine-detector/actions/runs/52154274823) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)

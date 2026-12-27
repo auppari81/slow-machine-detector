@@ -6235,7 +6235,12 @@
 {"job_id": 160530449434, "run_id": 51913248433, "attempt": 1, "machine": "wshctr-halo-b46-08", "completed_at": "2026-12-26T11:17:06Z", "step_s": 5, "conclusion": "success", "started_at": "2026-12-26T10:35:54Z"}
 {"job_id": 160530449254, "run_id": 51913248433, "attempt": 1, "machine": "wshsh5", "completed_at": "2026-12-26T11:35:26Z", "step_s": 13, "conclusion": "failure", "started_at": "2026-12-26T10:32:35Z"}
 {"job_id": 160530449353, "run_id": 51913248433, "attempt": 1, "machine": "wshsh6", "completed_at": "2026-12-26T11:39:43Z", "step_s": 21, "conclusion": "failure", "started_at": "2026-12-26T10:35:54Z"}
+{"job_id": 160996694288, "run_id": 51913248433, "attempt": 2, "machine": "CS-RORDMZ-DT242", "completed_at": "2026-12-27T06:25:11Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-27T06:21:30Z"}
+{"job_id": 160996693732, "run_id": 51913248433, "attempt": 2, "machine": "wshsh6", "completed_at": "2026-12-27T06:30:22Z", "step_s": 20, "conclusion": "success", "started_at": "2026-12-27T06:22:50Z"}
 {"job_id": 160997005179, "run_id": 51913264004, "attempt": 2, "machine": "CS-RORDMZ-DT218", "completed_at": "2026-12-27T06:32:44Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-27T06:22:25Z"}
+{"job_id": 160996694439, "run_id": 51913248433, "attempt": 2, "machine": "CS-ROC-DT043", "completed_at": "2026-12-27T06:40:48Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-27T06:21:34Z"}
+{"job_id": 160996694294, "run_id": 51913248433, "attempt": 2, "machine": "wshsh8", "completed_at": "2026-12-27T06:56:05Z", "step_s": 19, "conclusion": "failure", "started_at": "2026-12-27T06:21:30Z"}
+{"job_id": 160996693612, "run_id": 51913248433, "attempt": 2, "machine": "wshctr-halo-b46-08", "completed_at": "2026-12-27T07:10:35Z", "step_s": 4, "conclusion": "success", "started_at": "2026-12-27T06:21:30Z"}
 {"job_id": 160997005045, "run_id": 51913264004, "attempt": 2, "machine": "wshsh15", "completed_at": "2026-12-27T07:26:18Z", "step_s": 8, "conclusion": "failure", "started_at": "2026-12-27T06:22:25Z"}
 {"job_id": 161037580653, "run_id": 52072813803, "attempt": 1, "machine": "CS-RORDMZ-DT238", "completed_at": "2026-12-27T08:54:30Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-27T08:53:08Z"}
 {"job_id": 161048165224, "run_id": 52072813803, "attempt": 1, "machine": "CS-RORDMZ-DT218", "completed_at": "2026-12-27T09:02:13Z", "step_s": 1, "conclusion": "success", "started_at": "2026-12-27T09:00:15Z"}
@@ -6273,3 +6278,4 @@
 {"job_id": 161048165481, "run_id": 52072813803, "attempt": 1, "machine": "wshsh1", "completed_at": "2026-12-27T09:57:45Z", "step_s": 6, "conclusion": "cancelled", "started_at": "2026-12-27T09:49:35Z"}
 {"job_id": 161048165534, "run_id": 52072813803, "attempt": 1, "machine": "wshsh5", "completed_at": "2026-12-27T09:57:58Z", "step_s": 12, "conclusion": "cancelled", "started_at": "2026-12-27T09:54:26Z"}
 {"job_id": 161048165391, "run_id": 52072813803, "attempt": 1, "machine": "wshsh14", "completed_at": "2026-12-27T09:58:11Z", "step_s": 13, "conclusion": "cancelled", "started_at": "2026-12-27T09:32:16Z"}
+{"job_id": 161070688445, "run_id": 51913248433, "attempt": 3, "machine": "CS-RORDMZ-DT244", "completed_at": "2026-12-27T10:13:20Z", "step_s": 0, "conclusion": "success", "started_at": "2026-12-27T09:57:36Z"}

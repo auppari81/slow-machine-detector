@@ -1,6 +1,6 @@
 # Slow test machine status
 
-Generated 2026-12-27T22:43:36Z
+Generated 2026-12-28T00:43:48Z
 
 **13 flagged** · 7 clear · 7 stale · 1 with insufficient data
 
@@ -214,4 +214,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 221](https://github.com/auppari81/slow-machine-detector/actions/runs/52182986736) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
+[Run 223](https://github.com/auppari81/slow-machine-detector/actions/runs/52196978626) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)

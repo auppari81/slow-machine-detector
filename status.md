@@ -1,10 +1,10 @@
 # Slow test machine status
 
-Generated 2026-12-29T15:16:56Z
+Generated 2026-12-29T16:49:15Z
 
 **13 flagged** · 7 clear · 8 stale · 0 with insufficient data
 
-**527 distinct checks in 48 h.** Latest completion 2026-12-29T14:34:04Z. This poll removed 111 repeated job IDs and 245 rerun copies from combined history.
+**527 distinct checks in 48 h.** Latest completion 2026-12-29T14:34:04Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
@@ -214,4 +214,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 246](https://github.com/auppari81/slow-machine-detector/actions/runs/52545104692) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
+[Run 247](https://github.com/auppari81/slow-machine-detector/actions/runs/52567695157) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)

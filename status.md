@@ -1,20 +1,20 @@
 # Slow test machine status
 
-Generated 2026-12-30T02:50:12Z
+Generated 2026-12-30T05:10:03Z
 
 **13 flagged** · 7 clear · 8 stale · 0 with insufficient data
 
-**829 distinct checks in 48 h.** Latest completion 2026-12-29T22:50:20Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
+**824 distinct checks in 48 h.** Latest completion 2026-12-29T22:50:20Z. This poll removed 69 repeated job IDs and 231 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
 | Machine | Condition | Incident | Checks in 48 h | Last median (s) | Failures in sample | Last seen (UTC) |
 | --- | --- | --- | --- | --- | --- | --- |
-| wshctr-halo-b46-08 | Flagged | open | 36 | 4 | 0 | 2026-12-29T21:08:10Z |
+| wshctr-halo-b46-08 | Flagged | open | 35 | 4 | 0 | 2026-12-29T21:08:10Z |
 | wshctr-halobox-b48-05 | Flagged | open | 19 | 12 | 2 | 2026-12-29T20:55:25Z |
 | wshsh1 | Flagged | open | 70 | 7 | 0 | 2026-12-29T20:51:28Z |
 | wshsh11 | Flagged | open | 25 | 22 | 1 | 2026-12-29T21:02:11Z |
-| wshsh14 | Flagged | open | 26 | 13 | 2 | 2026-12-29T22:48:36Z |
+| wshsh14 | Flagged | open | 25 | 13 | 2 | 2026-12-29T22:48:36Z |
 | wshsh15 | Flagged | open | 23 | 7 | 3 | 2026-12-29T21:18:42Z |
 | wshsh16 | Flagged | open | 20 | 13 | 3 | 2026-12-29T21:18:07Z |
 | wshsh2 | Flagged | open | 24 | 11 | 4 | 2026-12-29T22:48:32Z |
@@ -31,11 +31,11 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | wshshark-strixhalo-16 | Stale | open | 0 | 12 | 2 | 2026-12-11T08:58:20Z |
 | wshshark-strixhalo-2 | Stale | open | 0 | 10.5 | 2 | 2026-12-11T09:07:07Z |
 | wshshark-strixhalo-6 | Stale | open | 0 | 19 | 1 | 2026-12-11T09:14:26Z |
-| CS-ROC-DT041 | Clear | — | 68 | 1 | 0 | 2026-12-29T20:52:49Z |
+| CS-ROC-DT041 | Clear | — | 67 | 1 | 0 | 2026-12-29T20:52:49Z |
 | CS-ROC-DT043 | Clear | — | 67 | 1 | 0 | 2026-12-29T20:54:58Z |
-| CS-RORDMZ-DT218 | Clear | — | 75 | 1 | 0 | 2026-12-29T21:02:45Z |
+| CS-RORDMZ-DT218 | Clear | — | 74 | 1 | 0 | 2026-12-29T21:02:45Z |
 | CS-RORDMZ-DT238 | Clear | — | 61 | 1 | 0 | 2026-12-29T21:08:33Z |
-| CS-RORDMZ-DT240 | Clear | — | 64 | 0 | 0 | 2026-12-29T20:55:38Z |
+| CS-RORDMZ-DT240 | Clear | — | 63 | 0 | 0 | 2026-12-29T20:55:38Z |
 | CS-RORDMZ-DT242 | Clear | — | 66 | 1 | 0 | 2026-12-29T20:56:09Z |
 | CS-RORDMZ-DT244 | Clear | — | 66 | 0 | 0 | 2026-12-29T20:55:31Z |
 
@@ -214,4 +214,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 253](https://github.com/auppari81/slow-machine-detector/actions/runs/52665992112) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
+[Run 255](https://github.com/auppari81/slow-machine-detector/actions/runs/52681983646) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)

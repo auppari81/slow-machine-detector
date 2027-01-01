@@ -1,28 +1,28 @@
 # Slow test machine status
 
-Generated 2027-01-01T13:14:07Z
+Generated 2027-01-01T14:55:59Z
 
 **14 flagged** · 7 clear · 7 stale · 0 with insufficient data
 
-**541 distinct checks in 48 h.** Latest completion 2027-01-01T12:39:10Z. This poll removed 0 repeated job IDs and 243 rerun copies from combined history.
+**527 distinct checks in 48 h.** Latest completion 2027-01-01T12:39:10Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
 | Machine | Condition | Incident | Checks in 48 h | Last median (s) | Failures in sample | Last seen (UTC) |
 | --- | --- | --- | --- | --- | --- | --- |
-| wshctr-halo-b46-08 | Flagged | open | 19 | 4 | 0 | 2027-01-01T06:42:45Z |
+| wshctr-halo-b46-08 | Flagged | open | 18 | 4 | 0 | 2027-01-01T06:42:45Z |
 | wshctr-halobox-b13-01 | Flagged | open | 12 | 5 | 0 | 2027-01-01T10:52:49Z |
 | wshctr-halobox-b48-05 | Flagged | open | 17 | 11 | 2 | 2027-01-01T07:07:38Z |
-| wshsh1 | Flagged | open | 28 | 7 | 0 | 2027-01-01T10:58:31Z |
-| wshsh11 | Flagged | open | 15 | 22 | 2 | 2027-01-01T12:19:51Z |
+| wshsh1 | Flagged | open | 27 | 7 | 0 | 2027-01-01T10:58:31Z |
+| wshsh11 | Flagged | open | 14 | 22 | 2 | 2027-01-01T12:19:51Z |
 | wshsh14 | Flagged | open | 20 | 13 | 1 | 2027-01-01T06:43:05Z |
 | wshsh15 | Flagged | open | 16 | 8 | 3 | 2027-01-01T07:15:16Z |
-| wshsh16 | Flagged | open | 20 | 13 | 1 | 2027-01-01T06:58:40Z |
-| wshsh2 | Flagged | open | 19 | 11 | 2 | 2027-01-01T08:19:15Z |
-| wshsh3 | Flagged | open | 23 | 5 | 3 | 2027-01-01T08:08:36Z |
-| wshsh4 | Flagged | open | 21 | 11 | 3 | 2027-01-01T06:59:19Z |
+| wshsh16 | Flagged | open | 19 | 13 | 1 | 2027-01-01T06:58:40Z |
+| wshsh2 | Flagged | open | 18 | 11 | 2 | 2027-01-01T08:19:15Z |
+| wshsh3 | Flagged | open | 21 | 5 | 3 | 2027-01-01T08:08:36Z |
+| wshsh4 | Flagged | open | 20 | 11 | 3 | 2027-01-01T06:59:19Z |
 | wshsh5 | Flagged | open | 15 | 13 | 0 | 2027-01-01T06:40:29Z |
-| wshsh6 | Flagged | open | 17 | 20 | 3 | 2027-01-01T07:09:07Z |
+| wshsh6 | Flagged | open | 16 | 20 | 3 | 2027-01-01T07:09:07Z |
 | wshsh8 | Flagged | open | 17 | 17 | 3 | 2027-01-01T11:01:26Z |
 | wsh8 | Stale | open | 0 | 19 | 2 | 2026-12-11T08:59:28Z |
 | wshshark-strixhalo-11 | Stale | open | 0 | 15.5 | 1 | 2026-12-11T07:13:27Z |
@@ -31,13 +31,13 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | wshshark-strixhalo-16 | Stale | open | 0 | 12 | 2 | 2026-12-11T08:58:20Z |
 | wshshark-strixhalo-2 | Stale | open | 0 | 10.5 | 2 | 2026-12-11T09:07:07Z |
 | wshshark-strixhalo-6 | Stale | open | 0 | 19 | 1 | 2026-12-11T09:14:26Z |
-| CS-ROC-DT041 | Clear | — | 33 | 1 | 0 | 2027-01-01T06:38:41Z |
-| CS-ROC-DT043 | Clear | — | 43 | 1 | 1 | 2027-01-01T12:39:10Z |
+| CS-ROC-DT041 | Clear | — | 32 | 1 | 0 | 2027-01-01T06:38:41Z |
+| CS-ROC-DT043 | Clear | — | 42 | 1 | 1 | 2027-01-01T12:39:10Z |
 | CS-RORDMZ-DT218 | Clear | — | 36 | 1 | 1 | 2027-01-01T10:55:45Z |
-| CS-RORDMZ-DT238 | Clear | — | 41 | 0 | 0 | 2027-01-01T06:37:22Z |
+| CS-RORDMZ-DT238 | Clear | — | 40 | 0 | 0 | 2027-01-01T06:37:22Z |
 | CS-RORDMZ-DT240 | Clear | — | 38 | 1 | 0 | 2027-01-01T10:58:07Z |
-| CS-RORDMZ-DT242 | Clear | — | 44 | 1 | 0 | 2027-01-01T10:58:33Z |
-| CS-RORDMZ-DT244 | Clear | — | 47 | 0 | 0 | 2027-01-01T10:43:06Z |
+| CS-RORDMZ-DT242 | Clear | — | 43 | 1 | 0 | 2027-01-01T10:58:33Z |
+| CS-RORDMZ-DT244 | Clear | — | 46 | 0 | 0 | 2027-01-01T10:43:06Z |
 
 Recovered: none
 
@@ -227,4 +227,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 290](https://github.com/auppari81/slow-machine-detector/actions/runs/53141463608) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
+[Run 291](https://github.com/auppari81/slow-machine-detector/actions/runs/53154977932) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)

@@ -8189,3 +8189,4 @@
 {"job_id": 164765569469, "run_id": 53156806785, "attempt": 3, "machine": "wshsh4", "completed_at": "2027-01-01T22:59:50Z", "step_s": 11, "conclusion": "cancelled", "started_at": "2027-01-01T22:04:47Z"}
 {"job_id": 164787474865, "run_id": 53156806785, "attempt": 4, "machine": "CS-ROC-DT041", "completed_at": "2027-01-01T23:11:49Z", "step_s": 0, "conclusion": "success", "started_at": "2027-01-01T23:03:42Z"}
 {"job_id": 164787474980, "run_id": 53156806785, "attempt": 4, "machine": "wshsh1", "completed_at": "2027-01-01T23:16:16Z", "step_s": 7, "conclusion": "success", "started_at": "2027-01-01T23:03:43Z"}
+{"job_id": 164924719022, "run_id": 53103461302, "attempt": 7, "machine": "wshsh16", "completed_at": "2027-01-02T06:23:12Z", "step_s": 17, "conclusion": "failure", "started_at": "2027-01-02T05:49:05Z"}

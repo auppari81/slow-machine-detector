@@ -1,10 +1,10 @@
 # Slow test machine status
 
-Generated 2027-01-02T02:57:12Z
+Generated 2027-01-02T04:57:31Z
 
 **14 flagged** · 7 clear · 7 stale · 0 with insufficient data
 
-**622 distinct checks in 48 h.** Latest completion 2027-01-01T23:16:16Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
+**602 distinct checks in 48 h.** Latest completion 2027-01-01T23:16:16Z. This poll removed 0 repeated job IDs and 0 rerun copies from combined history.
 
 A current assessment needs 2 timed checks in the past 48 hours. A median of at least 2 s flags the machine. The median and failures use up to the last 5 jobs. A gap over 48 hours starts a new sample. An open incident stays open until fresh evidence clears it.
 
@@ -12,15 +12,15 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | --- | --- | --- | --- | --- | --- | --- |
 | wshctr-halo-b46-08 | Flagged | open | 25 | 4 | 0 | 2027-01-01T21:28:16Z |
 | wshctr-halobox-b13-01 | Flagged | open | 21 | 5 | 1 | 2027-01-01T18:39:44Z |
-| wshctr-halobox-b48-05 | Flagged | open | 19 | 12 | 2 | 2027-01-01T18:46:21Z |
+| wshctr-halobox-b48-05 | Flagged | open | 18 | 12 | 2 | 2027-01-01T18:46:21Z |
 | wshsh1 | Flagged | open | 36 | 6 | 0 | 2027-01-01T23:16:16Z |
-| wshsh11 | Flagged | open | 14 | 22 | 3 | 2027-01-01T18:39:13Z |
-| wshsh14 | Flagged | open | 24 | 13 | 2 | 2027-01-01T22:03:39Z |
+| wshsh11 | Flagged | open | 13 | 22 | 3 | 2027-01-01T18:39:13Z |
+| wshsh14 | Flagged | open | 23 | 13 | 2 | 2027-01-01T22:03:39Z |
 | wshsh15 | Flagged | open | 9 | 8 | 3 | 2027-01-01T07:15:16Z |
-| wshsh16 | Flagged | open | 17 | 13 | 5 | 2027-01-01T19:00:43Z |
+| wshsh16 | Flagged | open | 16 | 13 | 5 | 2027-01-01T19:00:43Z |
 | wshsh2 | Flagged | open | 17 | 11 | 4 | 2027-01-01T22:38:13Z |
-| wshsh3 | Flagged | open | 21 | 6 | 3 | 2027-01-01T19:26:49Z |
-| wshsh4 | Flagged | open | 21 | 11 | 1 | 2027-01-01T22:59:50Z |
+| wshsh3 | Flagged | open | 20 | 6 | 3 | 2027-01-01T19:26:49Z |
+| wshsh4 | Flagged | open | 19 | 11 | 1 | 2027-01-01T22:59:50Z |
 | wshsh5 | Flagged | open | 16 | 13 | 4 | 2027-01-01T19:27:37Z |
 | wshsh6 | Flagged | open | 15 | 21 | 4 | 2027-01-01T21:42:38Z |
 | wshsh8 | Flagged | open | 21 | 18 | 2 | 2027-01-01T20:04:41Z |
@@ -31,13 +31,13 @@ A current assessment needs 2 timed checks in the past 48 hours. A median of at l
 | wshshark-strixhalo-16 | Stale | open | 0 | 12 | 2 | 2026-12-11T08:58:20Z |
 | wshshark-strixhalo-2 | Stale | open | 0 | 10.5 | 2 | 2026-12-11T09:07:07Z |
 | wshshark-strixhalo-6 | Stale | open | 0 | 19 | 1 | 2026-12-11T09:14:26Z |
-| CS-ROC-DT041 | Clear | — | 48 | 0 | 0 | 2027-01-01T23:11:49Z |
-| CS-ROC-DT043 | Clear | — | 53 | 0 | 0 | 2027-01-01T18:43:06Z |
-| CS-RORDMZ-DT218 | Clear | — | 43 | 1 | 0 | 2027-01-01T18:43:40Z |
-| CS-RORDMZ-DT238 | Clear | — | 42 | 0 | 0 | 2027-01-01T18:51:25Z |
-| CS-RORDMZ-DT240 | Clear | — | 49 | 0 | 0 | 2027-01-01T21:19:20Z |
-| CS-RORDMZ-DT242 | Clear | — | 51 | 0 | 0 | 2027-01-01T18:41:27Z |
-| CS-RORDMZ-DT244 | Clear | — | 60 | 0 | 0 | 2027-01-01T21:13:32Z |
+| CS-ROC-DT041 | Clear | — | 47 | 0 | 0 | 2027-01-01T23:11:49Z |
+| CS-ROC-DT043 | Clear | — | 51 | 0 | 0 | 2027-01-01T18:43:06Z |
+| CS-RORDMZ-DT218 | Clear | — | 41 | 1 | 0 | 2027-01-01T18:43:40Z |
+| CS-RORDMZ-DT238 | Clear | — | 40 | 0 | 0 | 2027-01-01T18:51:25Z |
+| CS-RORDMZ-DT240 | Clear | — | 47 | 0 | 0 | 2027-01-01T21:19:20Z |
+| CS-RORDMZ-DT242 | Clear | — | 48 | 0 | 0 | 2027-01-01T18:41:27Z |
+| CS-RORDMZ-DT244 | Clear | — | 59 | 0 | 0 | 2027-01-01T21:13:32Z |
 
 Recovered: none
 
@@ -227,4 +227,4 @@ Open the linked jobs and compare the `Driver / GPU sanity check` step with a rec
 
 </details>
 
-[Run 299](https://github.com/auppari81/slow-machine-detector/actions/runs/53238829618) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
+[Run 300](https://github.com/auppari81/slow-machine-detector/actions/runs/53251072685) · [Code cc15b22](https://github.com/auppari81/slow-machine-detector/commit/cc15b2275f3cc117ab0fb0f7dadbc321b3da3775)
